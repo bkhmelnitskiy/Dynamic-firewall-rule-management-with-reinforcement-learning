@@ -1,0 +1,28 @@
+  przeplywy 'Attempted': 11,979 -> drop
+Zestaw cech 'all' (81): ['Flow Duration', 'Total Fwd Packet', 'Total Bwd packets', 'Total Length of Fwd Packet', 'Total Length of Bwd Packet', 'Fwd Packet Length Max', 'Fwd Packet Length Min', 'Fwd Packet Length Mean', 'Fwd Packet Length Std', 'Bwd Packet Length Max', 'Bwd Packet Length Min', 'Bwd Packet Length Mean', 'Bwd Packet Length Std', 'Flow Bytes/s', 'Flow Packets/s', 'Flow IAT Mean', 'Flow IAT Std', 'Flow IAT Max', 'Flow IAT Min', 'Fwd IAT Total', 'Fwd IAT Mean', 'Fwd IAT Std', 'Fwd IAT Max', 'Fwd IAT Min', 'Bwd IAT Total', 'Bwd IAT Mean', 'Bwd IAT Std', 'Bwd IAT Max', 'Bwd IAT Min', 'Fwd PSH Flags', 'Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd RST Flags', 'Bwd RST Flags', 'Fwd Header Length', 'Bwd Header Length', 'Fwd Packets/s', 'Bwd Packets/s', 'Packet Length Min', 'Packet Length Max', 'Packet Length Mean', 'Packet Length Std', 'Packet Length Variance', 'FIN Flag Count', 'SYN Flag Count', 'RST Flag Count', 'PSH Flag Count', 'ACK Flag Count', 'URG Flag Count', 'CWR Flag Count', 'ECE Flag Count', 'Down/Up Ratio', 'Average Packet Size', 'Fwd Segment Size Avg', 'Bwd Segment Size Avg', 'Fwd Bytes/Bulk Avg', 'Fwd Packet/Bulk Avg', 'Fwd Bulk Rate Avg', 'Bwd Bytes/Bulk Avg', 'Bwd Packet/Bulk Avg', 'Bwd Bulk Rate Avg', 'Subflow Fwd Packets', 'Subflow Fwd Bytes', 'Subflow Bwd Packets', 'Subflow Bwd Bytes', 'FWD Init Win Bytes', 'Bwd Init Win Bytes', 'Fwd Act Data Pkts', 'Fwd Seg Size Min', 'Active Mean', 'Active Std', 'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max', 'Idle Min', 'ICMP Code', 'ICMP Type', 'Total TCP Flow Time']
+  przeplywy 'Attempted': 11,979 -> drop
+C:\Users\khmel\Desktop\Praca Inżynierska\src\eval\transfer_algorithms.py:152: UserWarning: Parsing dates in %Y-%m-%d %H:%M:%S.%f format when dayfirst=True was specified. Pass `dayfirst=False` or specify a format to silence this warning.
+  t = pd.to_datetime(own["Timestamp"], dayfirst=True)
+Trening: CIC 1,461,593 + lab 4,706; test lab: 4,707 (BENIGN 915)
+  LogReg       F1_CIC=0.982 recall_lab=0.999 FPR_lab=1.000 (4s)
+  NaiveBayes   F1_CIC=0.755 recall_lab=1.000 FPR_lab=1.000 (2s)
+  kNN (k=5)    F1_CIC=0.999 recall_lab=0.993 FPR_lab=0.778 (20s)
+  MLP          F1_CIC=0.999 recall_lab=1.000 FPR_lab=0.815 (11s)
+  LightGBM     F1_CIC=1.000 recall_lab=0.991 FPR_lab=0.774 (11s)
+  CatBoost     F1_CIC=1.000 recall_lab=1.000 FPR_lab=0.785 (22s)
+  RandomForest F1_CIC=1.000 recall_lab=0.998 FPR_lab=0.785 (105s)
+  XGBoost      F1_CIC=1.000 recall_lab=0.998 FPR_lab=0.783 (15s)
+  IsoForest    F1_CIC=0.780 recall_lab=1.000 FPR_lab=0.998
+
+=== zrodlo=distrinet, cechy=all, lab w treningu=50%; cech: 81 ===
+                      n_train  F1_CIC  FPR_CIC  recall_lab  FPR_lab  bal_acc_lab  rec_Brute Force  rec_Sql Injection  rec_XSS   czas_s
+model                                                                                                                                 
+LogReg                 304706   0.982    0.009       0.999    1.000        0.499            1.000              0.996    1.000    3.867
+NaiveBayes            1466299   0.755    0.189       1.000    1.000        0.500            1.000              1.000    1.000    2.270
+kNN (k=5)              204706   0.999    0.000       0.993    0.778        0.607            0.990              0.985    1.000   19.812
+MLP                    304706   0.999    0.000       1.000    0.815        0.592            1.000              1.000    1.000   10.797
+LightGBM              1466299   1.000    0.000       0.991    0.774        0.609            0.987              0.985    0.998   10.813
+CatBoost              1466299   1.000    0.000       1.000    0.785        0.608            1.000              0.999    1.000   21.772
+RandomForest          1466299   1.000    0.000       0.998    0.785        0.607            0.999              0.996    1.000  104.804
+XGBoost               1466299   1.000    0.000       0.998    0.783        0.608            0.999              0.995    1.000   14.657
+IsoForest (anomalie)   500571   0.780    0.052       1.000    0.998        0.501            1.000              0.999    1.000    5.030

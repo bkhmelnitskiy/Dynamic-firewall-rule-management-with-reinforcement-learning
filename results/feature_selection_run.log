@@ -1,0 +1,134 @@
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+Stale w CIC (8): ['Bwd PSH Flags', 'Bwd URG Flags', 'Fwd Avg Bytes/Bulk', 'Fwd Avg Packets/Bulk', 'Fwd Avg Bulk Rate', 'Bwd Avg Bytes/Bulk', 'Bwd Avg Packets/Bulk', 'Bwd Avg Bulk Rate']
+Duplikaty (8): {'SYN Flag Count': 'Fwd PSH Flags', 'CWE Flag Count': 'Fwd URG Flags', 'ECE Flag Count': 'RST Flag Count', 'Avg Fwd Segment Size': 'Fwd Packet Length Mean', 'Fwd Header Length.1': 'Fwd Header Length', 'Subflow Fwd Packets': 'Total Fwd Packets', 'Subflow Fwd Bytes': 'Total Length of Fwd Packets', 'Subflow Bwd Packets': 'Total Backward Packets'}
+  [ 0] n=61 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: -)
+  [ 1] n=60 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: PSH Flag Count)
+  [ 2] n=59 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: FIN Flag Count)
+  [ 3] n=58 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd Packet Length Std)
+  [ 4] n=57 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: ACK Flag Count)
+  [ 5] n=56 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Packet Length Std)
+  [ 6] n=55 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Max Packet Length)
+  [ 7] n=54 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd Packet Length Max)
+  [ 8] n=53 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Packet Length Variance)
+  [ 9] n=52 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd Packet Length Mean)
+  [10] n=51 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd Packets/s)
+  [11] n=50 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Avg Bwd Segment Size)
+  [12] n=49 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Average Packet Size)
+  [13] n=48 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Packet Length Mean)
+  [14] n=47 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow Bytes/s)
+  [15] n=46 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Total Length of Bwd Packets)
+  [16] n=45 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow IAT Mean)
+  [17] n=44 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Init_Win_bytes_forward)
+  [18] n=43 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow Packets/s)
+  [19] n=42 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd Packets/s)
+  [20] n=41 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow IAT Max)
+  [21] n=40 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow Duration)
+  [22] n=39 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd IAT Max)
+  [23] n=38 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd IAT Min)
+  [24] n=37 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd IAT Mean)
+  [25] n=36 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd IAT Total)
+  [26] n=35 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow IAT Min)
+  [27] n=34 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Flow IAT Std)
+  [28] n=33 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd Header Length)
+  [29] n=32 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Total Fwd Packets)
+  [30] n=31 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd IAT Std)
+  [31] n=30 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd Header Length)
+  [32] n=29 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd IAT Total)
+  [33] n=28 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd IAT Max)
+  [34] n=27 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd IAT Min)
+  [35] n=26 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd IAT Mean)
+  [36] n=25 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Total Length of Fwd Packets)
+  [37] n=24 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Bwd IAT Std)
+  [38] n=23 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd Packet Length Max)
+  [39] n=22 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Total Backward Packets)
+  [40] n=21 AUC_dom=1.000 XGB rec=0.080 FPR=0.025  (usunieto: Init_Win_bytes_backward)
+  [41] n=20 AUC_dom=1.000 XGB rec=0.039 FPR=0.000  (usunieto: Fwd Packet Length Mean)
+  [42] n=19 AUC_dom=1.000 XGB rec=0.000 FPR=0.000  (usunieto: Fwd Packet Length Std)
+  [43] n=18 AUC_dom=0.952 XGB rec=0.000 FPR=0.000  (usunieto: act_data_pkt_fwd)
+  [44] n=17 AUC_dom=0.890 XGB rec=0.000 FPR=0.000  (usunieto: min_seg_size_forward)
+  [45] n=16 AUC_dom=0.868 XGB rec=0.771 FPR=0.091  (usunieto: Subflow Bwd Bytes)
+  [46] n=15 AUC_dom=0.786 XGB rec=0.982 FPR=1.000  (usunieto: Down/Up Ratio)
+  [47] n=14 AUC_dom=0.751 XGB rec=0.026 FPR=0.091  (usunieto: URG Flag Count)
+  [48] n=13 AUC_dom=0.749 XGB rec=0.981 FPR=1.000  (usunieto: Fwd Packet Length Min)
+
+Wybrane cechy (13): ['Bwd Packet Length Min', 'Fwd PSH Flags', 'Fwd URG Flags', 'Min Packet Length', 'RST Flag Count', 'Active Mean', 'Active Std', 'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max', 'Idle Min']
+
+=== Porownanie cech (posortowane wg KS_benign) ===
+                             KS_benign  KS_atak  med_CIC_benign80  med_LAB_benign  med_CIC_web  med_LAB_atak                                 status
+SYN Flag Count                   1.000    0.621             0.000           2.000        0.000         2.000                duplikat: Fwd PSH Flags
+PSH Flag Count                   1.000    0.621             1.000           2.000        1.000         2.000           przesuniecie domeny (krok 1)
+ACK Flag Count                   1.000    1.000             0.000           8.000        0.000         7.000           przesuniecie domeny (krok 4)
+FIN Flag Count                   0.999    0.999             0.000           2.000        0.000         1.000           przesuniecie domeny (krok 2)
+Bwd Packet Length Std            0.990    0.599           102.412        2405.000        0.000      2323.500           przesuniecie domeny (krok 3)
+Bwd Packet Length Max            0.988    0.597           262.000        4810.000        0.000      4647.000           przesuniecie domeny (krok 7)
+Packet Length Std                0.988    0.599           141.814        1516.072        0.000      1463.964           przesuniecie domeny (krok 5)
+Packet Length Variance           0.988    0.599         20111.195     2298475.067        0.000   2143190.767           przesuniecie domeny (krok 8)
+Max Packet Length                0.986    0.597           450.000        4810.000        0.000      4647.000           przesuniecie domeny (krok 6)
+Avg Bwd Segment Size             0.937    0.588            40.571        1202.500        0.000      1161.750          przesuniecie domeny (krok 11)
+Bwd Packet Length Mean           0.937    0.588            40.571        1202.500        0.000      1161.750           przesuniecie domeny (krok 9)
+Subflow Fwd Packets              0.922    0.954             3.000           0.000        3.000         0.000            duplikat: Total Fwd Packets
+Average Packet Size              0.911    0.587            42.300         553.111        0.000       537.778          przesuniecie domeny (krok 12)
+Bwd Packets/s                    0.910    0.898             0.190        2371.073        0.185      3629.764          przesuniecie domeny (krok 10)
+Packet Length Mean               0.908    0.587            40.935         497.800        0.000       484.000          przesuniecie domeny (krok 13)
+Flow Bytes/s                     0.904    0.575            36.005     2853660.735        0.000   3556208.670          przesuniecie domeny (krok 14)
+Total Length of Bwd Packets      0.871    0.566           299.000        4810.000        0.000      4647.000          przesuniecie domeny (krok 15)
+Init_Win_bytes_forward           0.867    0.575          8192.000       64240.000    29200.000     64240.000          przesuniecie domeny (krok 17)
+Flow IAT Mean                    0.844    0.894       1032078.636         210.875  1799827.333       152.143          przesuniecie domeny (krok 16)
+Flow Packets/s                   0.838    0.890             1.110        5334.914        0.741      7462.687          przesuniecie domeny (krok 18)
+Fwd Packets/s                    0.831    0.890             0.663        2963.841        0.552      3906.250          przesuniecie domeny (krok 19)
+Flow IAT Max                     0.818    0.890       5173407.500        1452.000  5398785.000      1001.500          przesuniecie domeny (krok 20)
+Flow Duration                    0.817    0.890       5370339.500        1687.000  5487328.000      1102.000          przesuniecie domeny (krok 21)
+Fwd IAT Min                      0.805    0.934           625.000          29.500      869.000        15.000          przesuniecie domeny (krok 23)
+Subflow Bwd Packets              0.770    0.946             4.000           0.000        1.000         0.000       duplikat: Total Backward Packets
+Fwd IAT Mean                     0.741    0.890       1551815.854         410.875  2699741.000       315.000          przesuniecie domeny (krok 24)
+Fwd IAT Max                      0.722    0.890       5027412.500        1500.500  5398785.000      1037.000          przesuniecie domeny (krok 22)
+Fwd IAT Total                    0.722    0.890       5204437.000        1643.500  5448625.000      1081.000          przesuniecie domeny (krok 25)
+Flow IAT Min                     0.712    0.948            54.000           8.000      123.000         7.000          przesuniecie domeny (krok 26)
+Subflow Fwd Bytes                0.685    0.087           350.000           0.000        0.000         0.000  duplikat: Total Length of Fwd Packets
+Flow IAT Std                     0.677    0.890       2112755.880         501.324  3116782.712       360.937          przesuniecie domeny (krok 27)
+Fwd IAT Std                      0.649    0.890       2059006.157         724.199  3817009.781       551.926          przesuniecie domeny (krok 30)
+Fwd Header Length                0.644    0.534           104.000         168.000      104.000       136.000          przesuniecie domeny (krok 28)
+Fwd Header Length.1              0.644    0.534           104.000         168.000      104.000       136.000            duplikat: Fwd Header Length
+min_seg_size_forward             0.618    0.000            20.000          32.000       32.000        32.000          przesuniecie domeny (krok 44)
+Bwd Header Length                0.594    0.535            92.000         136.000       40.000       136.000          przesuniecie domeny (krok 31)
+Total Fwd Packets                0.592    0.534             3.000           5.000        3.000         4.000          przesuniecie domeny (krok 29)
+Bwd IAT Min                      0.585    0.566             3.000          55.000        0.000        30.000          przesuniecie domeny (krok 34)
+Init_Win_bytes_backward          0.577    0.911           290.000         508.000    28960.000       508.000          przesuniecie domeny (krok 40)
+Bwd IAT Total                    0.576    0.534         65368.000        1230.500        0.000      1086.000          przesuniecie domeny (krok 32)
+Bwd IAT Max                      0.576    0.534         54717.500        1094.500        0.000       991.000          przesuniecie domeny (krok 33)
+Bwd IAT Mean                     0.571    0.534         22876.667         410.167        0.000       362.000          przesuniecie domeny (krok 35)
+Bwd IAT Std                      0.526    0.534         15986.113         593.283        0.000       543.164          przesuniecie domeny (krok 37)
+Total Length of Fwd Packets      0.522    0.534           350.000         159.000        0.000       194.000          przesuniecie domeny (krok 36)
+Fwd Packet Length Max            0.519    0.534           304.000         159.000        0.000       194.000          przesuniecie domeny (krok 38)
+Fwd Packet Length Mean           0.519    0.534            23.812          31.800        0.000        38.800          przesuniecie domeny (krok 41)
+Avg Fwd Segment Size             0.519    0.534            23.812          31.800        0.000        38.800       duplikat: Fwd Packet Length Mean
+Subflow Bwd Bytes                0.503    0.044           299.000           0.000        0.000         0.000          przesuniecie domeny (krok 45)
+Total Backward Packets           0.493    0.535             4.000           4.000        1.000         4.000          przesuniecie domeny (krok 39)
+act_data_pkt_fwd                 0.478    0.534             1.000           1.000        0.000         1.000          przesuniecie domeny (krok 43)
+Fwd Packet Length Std            0.473    0.534            83.130          71.107        0.000        86.759          przesuniecie domeny (krok 42)
+Down/Up Ratio                    0.416    0.659             0.000           0.000        0.000         1.000          przesuniecie domeny (krok 46)
+Active Max                       0.329    0.030             0.000           0.000        0.000         0.000                                WYBRANA
+Active Min                       0.329    0.030             0.000           0.000        0.000         0.000                                WYBRANA
+Active Mean                      0.329    0.030             0.000           0.000        0.000         0.000                                WYBRANA
+Idle Std                         0.296    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+Active Std                       0.295    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+Idle Min                         0.251    0.044             0.000           0.000        0.000         0.000                                WYBRANA
+Idle Mean                        0.251    0.044             0.000           0.000        0.000         0.000                                WYBRANA
+Idle Max                         0.251    0.044             0.000           0.000        0.000         0.000                                WYBRANA
+Fwd Packet Length Min            0.129    0.000             0.000           0.000        0.000         0.000          przesuniecie domeny (krok 48)
+Min Packet Length                0.117    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+URG Flag Count                   0.102    0.056             0.000           0.000        0.000         0.000          przesuniecie domeny (krok 47)
+Bwd Packet Length Min            0.065    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+Fwd PSH Flags                    0.003    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+ECE Flag Count                   0.000    0.000             0.000           0.000        0.000         0.000               duplikat: RST Flag Count
+RST Flag Count                   0.000    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+Fwd URG Flags                    0.000    0.000             0.000           0.000        0.000         0.000                                WYBRANA
+Bwd URG Flags                    0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Bwd PSH Flags                    0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Bwd Avg Bulk Rate                0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Bwd Avg Bytes/Bulk               0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Bwd Avg Packets/Bulk             0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Fwd Avg Packets/Bulk             0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+Fwd Avg Bytes/Bulk               0.000    0.000             0.000           0.000        0.000         0.000                                  stala
+CWE Flag Count                   0.000    0.000             0.000           0.000        0.000         0.000                duplikat: Fwd URG Flags
+Fwd Avg Bulk Rate                0.000    0.000             0.000           0.000        0.000         0.000                                  stala

@@ -1,0 +1,162 @@
+# Lab run5b = run5 + 6 dodatkowych klientów legalnych (client7..12), żeby w teście
+# host-disjoint było kilku legalnych użytkowników o różnych profilach (w run5 tylko jeden).
+# Pozostałe hosty jak w run5 (maskowanie ataków + jednostajni klienci legalni).
+# Przebiegiem steruje src/capture/run_lab5.sh z RUN=run5b.
+
+x-worker: &worker
+  image: lab-attacker
+  networks: [labnet]
+  volumes:
+    - ../attacker:/attacker
+    - ../benign:/benign
+    - ./captures:/captures
+  command: sleep infinity
+  depends_on: [dvwa]
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    networks: [labnet]
+    ports:
+      - "8080:80"
+
+  sensor:
+    image: nicolaka/netshoot
+    container_name: sensor
+    network_mode: "service:dvwa"
+    volumes:
+      - ./captures:/captures
+    command: tcpdump -i eth0 -s 0 -w /captures/${PCAP_NAME:-sensor_scratch.pcap}
+    depends_on: [dvwa]
+
+  attacker1:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: attacker.Dockerfile
+    image: lab-attacker
+    container_name: attacker1
+    working_dir: /attacker
+  attacker2:
+    <<: *worker
+    container_name: attacker2
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  attacker3:
+    <<: *worker
+    container_name: attacker3
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  attacker4:
+    <<: *worker
+    container_name: attacker4
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+
+  client1:
+    <<: *worker
+    container_name: client1
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client2:
+    <<: *worker
+    container_name: client2
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client3:
+    <<: *worker
+    container_name: client3
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client4:
+    <<: *worker
+    container_name: client4
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client5:
+    <<: *worker
+    container_name: client5
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client6:
+    <<: *worker
+    container_name: client6
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+
+  client7:
+    <<: *worker
+    container_name: client7
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client8:
+    <<: *worker
+    container_name: client8
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client9:
+    <<: *worker
+    container_name: client9
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client10:
+    <<: *worker
+    container_name: client10
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client11:
+    <<: *worker
+    container_name: client11
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client12:
+    <<: *worker
+    container_name: client12
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+
+  slow1:
+    <<: *worker
+    container_name: slow1
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow2:
+    <<: *worker
+    container_name: slow2
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow3:
+    <<: *worker
+    container_name: slow3
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow4:
+    <<: *worker
+    container_name: slow4
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow5:
+    <<: *worker
+    container_name: slow5
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow6:
+    <<: *worker
+    container_name: slow6
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow7:
+    <<: *worker
+    container_name: slow7
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  slow8:
+    <<: *worker
+    container_name: slow8
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+
+networks:
+  labnet:
+    driver: bridge

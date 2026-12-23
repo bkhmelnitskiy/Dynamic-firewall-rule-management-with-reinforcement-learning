@@ -1,0 +1,76 @@
+Lab run2: {'BENIGN': 6938, 'Web Attack - XSS': 4915, 'Web Attack - Sql Injection': 4734, 'Web Attack - Brute Force': 4711}
+Tempo ataku (liczba przeplywow): {0.0: 12711, 0.1: 1111, 0.5: 357, 2.0: 181}
+  E1a lab-CV   RandomForest flow      rec=0.724 FPR=0.022 bal=0.851 | tempo 0/0.1/0.5/2: 0.71/0.86/0.84/0.90
+  E1a lab-CV   XGBoost      flow      rec=0.747 FPR=0.025 bal=0.861 | tempo 0/0.1/0.5/2: 0.73/0.85/0.85/0.91
+  E1a lab-CV   LightGBM     flow      rec=0.772 FPR=0.030 bal=0.871 | tempo 0/0.1/0.5/2: 0.76/0.87/0.86/0.92
+  E1a lab-CV   RandomForest ctx       rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1a lab-CV   XGBoost      ctx       rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1a lab-CV   LightGBM     ctx       rec=0.702 FPR=0.001 bal=0.850 | tempo 0/0.1/0.5/2: 0.66/1.00/1.00/1.00
+  E1a lab-CV   RandomForest flow+ctx  rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1a lab-CV   XGBoost      flow+ctx  rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1a lab-CV   LightGBM     flow+ctx  rec=0.702 FPR=0.001 bal=0.850 | tempo 0/0.1/0.5/2: 0.66/1.00/1.00/1.00
+  E1b lab-czas RandomForest flow      rec=0.966 FPR=0.021 bal=0.972 | tempo 0/0.1/0.5/2: 1.00/0.88/0.87/0.85
+  E1b lab-czas XGBoost      flow      rec=0.961 FPR=0.020 bal=0.971 | tempo 0/0.1/0.5/2: 1.00/0.87/0.85/0.81
+  E1b lab-czas LightGBM     flow      rec=0.964 FPR=0.022 bal=0.971 | tempo 0/0.1/0.5/2: 1.00/0.87/0.86/0.83
+  E1b lab-czas RandomForest ctx       rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1b lab-czas XGBoost      ctx       rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1b lab-czas LightGBM     ctx       rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1b lab-czas RandomForest flow+ctx  rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1b lab-czas XGBoost      flow+ctx  rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E1b lab-czas LightGBM     flow+ctx  rec=1.000 FPR=0.000 bal=1.000 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+Distrinet + kontekst: 2,087,992 wierszy (7s)
+  E2 DN->lab   RandomForest flow      rec=0.000 FPR=0.000 bal=0.500 | tempo 0/0.1/0.5/2: 0.00/0.00/0.00/0.00
+  E3 DN+lab    RandomForest flow      rec=0.979 FPR=0.039 bal=0.970 | tempo 0/0.1/0.5/2: 1.00/0.93/0.90/0.88
+  E2 DN->lab   XGBoost      flow      rec=0.000 FPR=0.000 bal=0.500 | tempo 0/0.1/0.5/2: 0.00/0.00/0.00/0.00
+  E3 DN+lab    XGBoost      flow      rec=0.928 FPR=0.029 bal=0.949 | tempo 0/0.1/0.5/2: 0.94/0.89/0.88/0.88
+  E2 DN->lab   LightGBM     flow      rec=0.000 FPR=0.013 bal=0.493 | tempo 0/0.1/0.5/2: 0.00/0.00/0.00/0.00
+  E3 DN+lab    LightGBM     flow      rec=0.970 FPR=0.027 bal=0.972 | tempo 0/0.1/0.5/2: 1.00/0.90/0.87/0.90
+  E2 DN->lab   RandomForest ctx       rec=0.720 FPR=0.000 bal=0.860 | tempo 0/0.1/0.5/2: 0.81/0.00/0.00/0.01
+  E3 DN+lab    RandomForest ctx       rec=0.886 FPR=0.000 bal=0.943 | tempo 0/0.1/0.5/2: 0.96/0.67/0.69/1.00
+  E2 DN->lab   XGBoost      ctx       rec=0.793 FPR=0.000 bal=0.897 | tempo 0/0.1/0.5/2: 0.88/0.15/0.02/0.11
+  E3 DN+lab    XGBoost      ctx       rec=0.926 FPR=0.000 bal=0.963 | tempo 0/0.1/0.5/2: 0.99/0.71/0.76/1.00
+  E2 DN->lab   LightGBM     ctx       rec=0.054 FPR=0.014 bal=0.520 | tempo 0/0.1/0.5/2: 0.00/0.50/0.34/0.39
+  E3 DN+lab    LightGBM     ctx       rec=0.862 FPR=0.035 bal=0.914 | tempo 0/0.1/0.5/2: 0.99/0.56/0.42/0.56
+  E2 DN->lab   RandomForest flow+ctx  rec=0.955 FPR=0.457 bal=0.749 | tempo 0/0.1/0.5/2: 0.99/0.81/0.39/0.61
+  E3 DN+lab    RandomForest flow+ctx  rec=0.996 FPR=0.000 bal=0.998 | tempo 0/0.1/0.5/2: 1.00/1.00/1.00/1.00
+  E2 DN->lab   XGBoost      flow+ctx  rec=0.993 FPR=0.871 bal=0.561 | tempo 0/0.1/0.5/2: 1.00/0.97/0.97/0.97
+  E3 DN+lab    XGBoost      flow+ctx  rec=0.988 FPR=0.000 bal=0.994 | tempo 0/0.1/0.5/2: 0.99/0.97/0.98/1.00
+  E2 DN->lab   LightGBM     flow+ctx  rec=0.992 FPR=0.871 bal=0.561 | tempo 0/0.1/0.5/2: 1.00/0.97/0.97/0.97
+  E3 DN+lab    LightGBM     flow+ctx  rec=0.995 FPR=0.000 bal=0.997 | tempo 0/0.1/0.5/2: 1.00/0.98/0.98/1.00
+     eksperyment         model     cechy  recall    FPR  bal_acc  rec_tempo_0s  rec_tempo_0.1s  rec_tempo_0.5s  rec_tempo_2s  rec_Brute Force  rec_Sql Injection  rec_XSS  F1_DN
+0     E1a lab-CV  RandomForest      flow   0.724  0.022    0.851         0.706           0.858           0.843         0.895            0.158              1.000    1.000    NaN
+1     E1a lab-CV       XGBoost      flow   0.747  0.025    0.861         0.732           0.854           0.852         0.912            0.271              1.000    0.958    NaN
+2     E1a lab-CV      LightGBM      flow   0.772  0.030    0.871         0.759           0.868           0.860         0.917            0.329              1.000    0.977    NaN
+3     E1a lab-CV  RandomForest       ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+4     E1a lab-CV       XGBoost       ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+5     E1a lab-CV      LightGBM       ctx   0.702  0.001    0.850         0.663           1.000           1.000         1.000            0.994              1.000    0.134    NaN
+6     E1a lab-CV  RandomForest  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+7     E1a lab-CV       XGBoost  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+8     E1a lab-CV      LightGBM  flow+ctx   0.702  0.001    0.850         0.663           1.000           1.000         1.000            0.994              1.000    0.134    NaN
+9   E1b lab-czas  RandomForest      flow   0.966  0.021    0.972         1.000           0.881           0.866         0.848            0.664              1.000    0.971    NaN
+10  E1b lab-czas       XGBoost      flow   0.961  0.020    0.971         1.000           0.868           0.846         0.810            0.632              1.000    0.955    NaN
+11  E1b lab-czas      LightGBM      flow   0.964  0.022    0.971         1.000           0.874           0.863         0.829            0.643              1.000    0.971    NaN
+12  E1b lab-czas  RandomForest       ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+13  E1b lab-czas       XGBoost       ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+14  E1b lab-czas      LightGBM       ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+15  E1b lab-czas  RandomForest  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+16  E1b lab-czas       XGBoost  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+17  E1b lab-czas      LightGBM  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000    NaN
+18    E2 DN->lab  RandomForest      flow   0.000  0.000    0.500         0.000           0.000           0.000         0.000            0.000              0.000    0.000  1.000
+19     E3 DN+lab  RandomForest      flow   0.979  0.039    0.970         1.000           0.934           0.899         0.876            0.789              1.000    0.984    NaN
+20    E2 DN->lab       XGBoost      flow   0.000  0.000    0.500         0.000           0.000           0.000         0.000            0.000              0.000    0.000  1.000
+21     E3 DN+lab       XGBoost      flow   0.928  0.029    0.949         0.942           0.895           0.877         0.876            0.701              0.947    0.984    NaN
+22    E2 DN->lab      LightGBM      flow   0.000  0.013    0.493         0.000           0.000           0.000         0.000            0.000              0.000    0.000  1.000
+23     E3 DN+lab      LightGBM      flow   0.970  0.027    0.972         1.000           0.896           0.868         0.895            0.682              1.000    0.995    NaN
+24    E2 DN->lab  RandomForest       ctx   0.720  0.000    0.860         0.813           0.000           0.000         0.006            0.760              0.574    0.822  0.999
+25     E3 DN+lab  RandomForest       ctx   0.886  0.000    0.943         0.957           0.672           0.692         1.000            1.000              0.860    1.000    NaN
+26    E2 DN->lab       XGBoost       ctx   0.793  0.000    0.897         0.881           0.148           0.017         0.110            0.752              0.742    0.882  0.999
+27     E3 DN+lab       XGBoost       ctx   0.926  0.000    0.963         0.994           0.715           0.762         1.000            1.000              0.909    1.000    NaN
+28    E2 DN->lab      LightGBM       ctx   0.054  0.014    0.520         0.002           0.502           0.342         0.392            0.076              0.009    0.077  0.997
+29     E3 DN+lab      LightGBM       ctx   0.862  0.035    0.914         0.988           0.559           0.423         0.562            0.110              0.972    0.661    NaN
+30    E2 DN->lab  RandomForest  flow+ctx   0.955  0.457    0.749         0.988           0.814           0.387         0.613            0.986              0.892    0.984  1.000
+31     E3 DN+lab  RandomForest  flow+ctx   0.996  0.000    0.998         0.995           0.998           1.000         1.000            1.000              0.995    1.000    NaN
+32    E2 DN->lab       XGBoost  flow+ctx   0.993  0.871    0.561         0.996           0.968           0.966         0.967            1.000              0.978    1.000  1.000
+33     E3 DN+lab       XGBoost  flow+ctx   0.988  0.000    0.994         0.993           0.968           0.980         1.000            1.000              0.985    1.000    NaN
+34    E2 DN->lab      LightGBM  flow+ctx   0.992  0.871    0.561         0.996           0.968           0.966         0.967            1.000              0.977    1.000  1.000
+35     E3 DN+lab      LightGBM  flow+ctx   0.995  0.000    0.997         1.000           0.978           0.980         1.000            1.000              0.993    1.000    NaN

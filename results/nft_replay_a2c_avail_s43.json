@@ -1,0 +1,146 @@
+{
+  "model": "a2c_avail_s43",
+  "n_decisions": 7137,
+  "setup_ms": 0.8654789999695822,
+  "replay_wall_s": 0.0005427099999906204,
+  "n_ops": 3,
+  "latency_ms": {
+    "agent_inference": {
+      "n": 7137,
+      "median": 0.09349999891128391,
+      "p95": 0.1573999979882501,
+      "p99": 0.23209999926621094,
+      "max": 0.5655999993905425,
+      "mean": 0.10604716268074964
+    },
+    "nft_add": {
+      "n": 3,
+      "median": 0.0340819999564701,
+      "p95": 0.09516100004702821,
+      "p99": 0.09516100004702821,
+      "max": 0.09516100004702821,
+      "mean": 0.0530673333400955
+    },
+    "nft_del": {
+      "n": 0
+    },
+    "nft_once": {
+      "n": 0
+    },
+    "nft_libnftables_all": {
+      "n": 3,
+      "median": 0.0340819999564701,
+      "p95": 0.09516100004702821,
+      "p99": 0.09516100004702821,
+      "max": 0.09516100004702821,
+      "mean": 0.0530673333400955
+    },
+    "nft_subprocess_add": {
+      "n": 100,
+      "median": 1.31159949998505,
+      "p95": 1.7304570000078456,
+      "p99": 4.860501999985445,
+      "max": 4.860501999985445,
+      "mean": 1.39015687000267
+    }
+  },
+  "consistency": {
+    "checks": 1,
+    "mismatches": 0,
+    "final_ban": [
+      "172.18.0.18",
+      "172.18.0.20",
+      "172.18.0.9"
+    ],
+    "expected_ban": [
+      "172.18.0.18",
+      "172.18.0.20",
+      "172.18.0.9"
+    ]
+  },
+  "functional": {
+    "hosts": [
+      {
+        "ip": "172.18.0.18",
+        "expected_blocked": true,
+        "connected": false,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.19",
+        "expected_blocked": false,
+        "connected": true,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.20",
+        "expected_blocked": true,
+        "connected": false,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.9",
+        "expected_blocked": true,
+        "connected": false,
+        "correct": true
+      }
+    ],
+    "once_probe": "172.18.0.19",
+    "once_blocked_during": true,
+    "once_allowed_after_timeout": true,
+    "counters": [
+      {
+        "set": "rl_ban",
+        "packets": 3
+      },
+      {
+        "set": "rl_once",
+        "packets": 1
+      }
+    ]
+  },
+  "enforcement": [
+    {
+      "wariant": "symulacja (decyzja blokuje biezacy przeplyw)",
+      "recall": 0.9991808650065531,
+      "FPR": 0.0,
+      "bal_acc": 0.9995904325032765
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 0 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 1 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 2 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 5 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 10 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 30 s",
+      "recall": 0.9986893840104849,
+      "FPR": 0.0,
+      "bal_acc": 0.9993446920052425
+    }
+  ]
+}

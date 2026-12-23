@@ -1,0 +1,16 @@
+  przeplywy 'Attempted': 11,979 -> drop
+[run5-rl] train: X=(22152, 25) ataki=57.1% hosty=['172.18.0.10', '172.18.0.12', '172.18.0.13', '172.18.0.14', '172.18.0.17', '172.18.0.3', '172.18.0.5', '172.18.0.7', '172.18.0.8']
+[run5-rl] val: X=(7246, 25) ataki=86.1% hosty=['172.18.0.11', '172.18.0.16', '172.18.0.21', '172.18.0.6']
+[run5-rl] test: X=(13311, 25) ataki=45.9% hosty=['172.18.0.15', '172.18.0.18', '172.18.0.19', '172.18.0.20', '172.18.0.9']
+  [ppo s42] best@280,000 val=0.938 | TEST run5: rec=0.998 FPR=0.0441 bal=0.977 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=1.00 | DN test bal=0.895 (4.7 min)
+  [ppo s43] best@190,000 val=0.980 | TEST run5: rec=0.989 FPR=0.8565 bal=0.566 slow_hosts=0.99 BruteForce=0.98 SqlInjection=1.00 XSS=0.99 | DN test bal=0.965 (4.6 min)
+  [ppo s44] best@170,000 val=0.940 | TEST run5: rec=0.994 FPR=0.8704 bal=0.562 slow_hosts=1.00 BruteForce=0.99 SqlInjection=1.00 XSS=0.99 | DN test bal=0.920 (4.6 min)
+  [a2c s42] best@110,000 val=0.971 | TEST run5: rec=0.996 FPR=0.0105 bal=0.993 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=0.99 | DN test bal=0.945 (4.3 min)
+  [a2c s43] best@80,000 val=0.854 | TEST run5: rec=0.992 FPR=0.0233 bal=0.984 slow_hosts=0.99 BruteForce=0.99 SqlInjection=1.00 XSS=0.99 | DN test bal=0.716 (4.3 min)
+  [a2c s44] best@70,000 val=0.913 | TEST run5: rec=0.994 FPR=0.8945 bal=0.550 slow_hosts=0.99 BruteForce=0.99 SqlInjection=1.00 XSS=0.99 | DN test bal=0.942 (4.3 min)
+     bal_acc               recall                  FPR               rec_slow_hosts               rec_SqlInjection               rec_XSS               dn_test_bal              
+        mean    min    max   mean    min    max   mean    min    max           mean    min    max             mean    min    max    mean    min    max        mean    min    max
+algo                                                                                                                                                                            
+a2c    0.842  0.550  0.993  0.994  0.992  0.996  0.309  0.011  0.895          0.995  0.993  0.997            0.997  0.996  0.998   0.991  0.985  0.995       0.868  0.716  0.945
+ppo    0.702  0.562  0.977  0.994  0.989  0.998  0.590  0.044  0.870          0.995  0.992  0.998            0.997  0.996  0.999   0.993  0.989  0.996       0.927  0.895  0.965
+Zapisano: C:\Users\khmel\Desktop\Praca Inżynierska\results\rl_run5_hostsplit_ctx_log.csv

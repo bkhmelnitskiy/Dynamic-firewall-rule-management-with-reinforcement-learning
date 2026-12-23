@@ -1,0 +1,22 @@
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+=== Init_Win_bytes_backward / forward: najczestsze wartosci ===
+  CIC BENIGN :80     bwd: -1 (15%), 29200 (6%), 31 (5%) | fwd: 8192 (41%), 29200 (28%), 65535 (4%)
+  CIC web-atak       bwd: 28960 (85%), 235 (4%), 236 (3%) | fwd: 29200 (94%), 237 (3%), 1444 (2%)
+  CIC DoS/DDoS :80   bwd: 235 (54%), 229 (25%), -1 (20%) | fwd: 256 (22%), 0 (18%), 8192 (18%)
+  LAB BENIGN         bwd: 508 (99%), 507 (1%), 509 (0%) | fwd: 64240 (92%), 575 (2%), 612 (2%)
+  LAB atak           bwd: 508 (100%) | fwd: 64240 (58%), 576 (21%), 578 (6%)
+  CIC BENIGN :80 z Init_Win_bytes_backward=28960: 2.9%
+  wszystkie cechy (77): recall_lab=0.000
+  bez Init_Win (2): recall_lab=0.266
+  bez cech 'pustych' (11): recall_lab=0.000
+  bez Init_Win + 'pustych': recall_lab=0.608
+  bez Init_Win + czasowych: recall_lab=0.001
+
+=== Ablacja (XGBoost trenowany tylko na CIC-IDS2017) ===
+                          n_cech  F1_test_CIC  recall_lab  FPR_lab  recall_Web Attack - Brute Force  recall_Web Attack - Sql Injection  recall_Web Attack - XSS
+wariant                                                                                                                                                        
+wszystkie cechy (77)          77        0.997       0.000    0.000                            0.000                              0.000                    0.000
+bez Init_Win (2)              75        0.993       0.266    0.245                            0.003                              0.484                    0.181
+bez cech 'pustych' (11)       66        0.997       0.000    0.000                            0.000                              0.000                    0.000
+bez Init_Win + 'pustych'      64        0.993       0.608    0.460                            0.934                              0.540                    0.502
+bez Init_Win + czasowych      48        0.970       0.001    0.467                            0.001                              0.002                    0.001

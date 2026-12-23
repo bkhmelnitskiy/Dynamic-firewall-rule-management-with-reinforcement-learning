@@ -1,0 +1,18 @@
+C:\Users\khmel\Desktop\Praca Inżynierska\src\eval\transfer_algorithms.py:152: UserWarning: Parsing dates in %Y-%m-%d %H:%M:%S.%f format when dayfirst=True was specified. Pass `dayfirst=False` or specify a format to silence this warning.
+  t = pd.to_datetime(own["Timestamp"], dayfirst=not own["Timestamp"].astype(str).str.match(r"d{4}-").all())
+C:\Users\khmel\Desktop\Praca Inżynierska\src\eval\transfer_algorithms.py:152: UserWarning: Parsing dates in %Y-%m-%d %H:%M:%S.%f format when dayfirst=True was specified. Pass `dayfirst=False` or specify a format to silence this warning.
+  t = pd.to_datetime(own["Timestamp"], dayfirst=not own["Timestamp"].astype(str).str.match(r"d{4}-").all())
+{'wariant': 'stary CICFlowMeter', 'n_przeplywow': 14914, 'n_BENIGN': 396, 'cv_recall': 1.0, 'cv_FPR': np.float64(0.013), 'czas_recall': 1.0, 'czas_FPR': np.float64(0.017)}
+{'wariant': 'poprawiony CICFlowMeter', 'n_przeplywow': 9413, 'n_BENIGN': 1486, 'cv_recall': 0.908, 'cv_FPR': np.float64(0.651), 'czas_recall': 0.957, 'czas_FPR': np.float64(0.748)}
+{'wariant': 'poprawiony, bez odcisku hosta', 'n_przeplywow': 9413, 'n_BENIGN': 1486, 'cv_recall': 0.908, 'cv_FPR': np.float64(0.655), 'czas_recall': 0.959, 'czas_FPR': np.float64(0.75)}
+                               KS   med_BENIGN     med_atak
+Bwd Packet Length Mean      0.273  1105.000000   990.400024
+Bwd Segment Size Avg        0.273  1105.000000   990.400024
+Bwd Packet Length Std       0.271  2323.500000  2214.602051
+Total Length of Fwd Packet  0.234   205.000000   208.000000
+Fwd Packet Length Std       0.234    89.405998    92.572998
+Fwd Packet Length Mean      0.234    36.500000    41.400002
+Fwd Segment Size Avg        0.234    36.500000    41.400002
+Fwd Packet Length Max       0.234   205.000000   208.000000
+Subflow Fwd Bytes           0.234    19.000000    20.000000
+Bwd IAT Min                 0.218    35.000000    32.000000

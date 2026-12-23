@@ -1,0 +1,22 @@
+  przeplywy 'Attempted': 11,979 -> drop
+[run5-rl] train: X=(22152, 25) ataki=57.1% hosty=['172.18.0.10', '172.18.0.12', '172.18.0.13', '172.18.0.14', '172.18.0.17', '172.18.0.3', '172.18.0.5', '172.18.0.7', '172.18.0.8']
+[run5-rl] val: X=(13420, 25) ataki=46.5% hosty=['172.18.0.11', '172.18.0.15', '172.18.0.16', '172.18.0.21', '172.18.0.6']
+[run5-rl] test: X=(7137, 25) ataki=85.5% hosty=['172.18.0.18', '172.18.0.19', '172.18.0.20', '172.18.0.9']
+  [ppo s42] best@280,000 val=0.895 | TEST run5: rec=0.998 FPR=0.0000 bal=0.999 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=1.00 | DN test bal=0.895 (5.1 min)
+  [ppo s43] best@280,000 val=0.602 | TEST run5: rec=0.995 FPR=0.0087 bal=0.993 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=0.99 | DN test bal=0.790 (5.4 min)
+  [ppo s44] best@300,000 val=0.820 | TEST run5: rec=0.995 FPR=0.2614 bal=0.867 slow_hosts=1.00 BruteForce=0.99 SqlInjection=1.00 XSS=0.99 | DN test bal=0.856 (5.6 min)
+  [ppo s45] best@300,000 val=0.758 | TEST run5: rec=0.999 FPR=0.0000 bal=0.999 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=1.00 | DN test bal=0.750 (5.7 min)
+  [ppo s46] best@210,000 val=0.908 | TEST run5: rec=0.974 FPR=0.0474 bal=0.963 slow_hosts=0.97 BruteForce=0.98 SqlInjection=0.99 XSS=0.95 | DN test bal=0.909 (5.0 min)
+  [ppo s47] best@290,000 val=0.923 | TEST run5: rec=0.994 FPR=0.1462 bal=0.924 slow_hosts=0.99 BruteForce=0.99 SqlInjection=1.00 XSS=0.99 | DN test bal=0.922 (5.0 min)
+  [a2c s42] best@260,000 val=0.969 | TEST run5: rec=0.991 FPR=0.0000 bal=0.995 slow_hosts=0.99 BruteForce=1.00 SqlInjection=1.00 XSS=0.97 | DN test bal=0.969 (4.7 min)
+  [a2c s43] best@230,000 val=0.768 | TEST run5: rec=0.996 FPR=0.7270 bal=0.634 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=0.99 | DN test bal=0.769 (4.7 min)
+  [a2c s44] best@290,000 val=0.567 | TEST run5: rec=0.987 FPR=0.0000 bal=0.993 slow_hosts=0.99 BruteForce=0.98 SqlInjection=0.99 XSS=0.99 | DN test bal=0.731 (4.7 min)
+  [a2c s45] best@110,000 val=0.804 | TEST run5: rec=0.996 FPR=0.1384 bal=0.929 slow_hosts=1.00 BruteForce=1.00 SqlInjection=1.00 XSS=0.99 | DN test bal=0.804 (4.7 min)
+  [a2c s46] best@280,000 val=0.970 | TEST run5: rec=0.987 FPR=0.0397 bal=0.974 slow_hosts=0.99 BruteForce=0.99 SqlInjection=1.00 XSS=0.97 | DN test bal=0.970 (4.7 min)
+  [a2c s47] best@210,000 val=0.952 | TEST run5: rec=0.993 FPR=0.1617 bal=0.916 slow_hosts=0.99 BruteForce=1.00 SqlInjection=1.00 XSS=0.98 | DN test bal=0.952 (4.7 min)
+     bal_acc               recall                  FPR             rec_slow_hosts               rec_SqlInjection               rec_XSS               dn_test_bal              
+        mean    min    max   mean    min    max   mean  min    max           mean    min    max             mean    min    max    mean    min    max        mean    min    max
+algo                                                                                                                                                                          
+a2c    0.907  0.634  0.995  0.992  0.987  0.996  0.178  0.0  0.727          0.992  0.986  0.997            0.997  0.990  0.999   0.984  0.974  0.994       0.866  0.731  0.970
+ppo    0.958  0.867  0.999  0.992  0.974  0.999  0.077  0.0  0.261          0.992  0.972  0.999            0.997  0.988  0.999   0.987  0.952  0.997       0.854  0.750  0.922
+Zapisano: C:\Users\khmel\Desktop\Praca Inżynierska\results\rl_run5_hostsplit_ctx_log_valfix.csv

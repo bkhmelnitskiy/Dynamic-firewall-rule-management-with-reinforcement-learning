@@ -1,0 +1,12 @@
+{"start":"2026-10-02T15:20:26,979609247+00:00","end":"2026-10-02T15:20:47,984476145+00:00","label":"Web Attack - Brute Force","target":"dvwa","pace":0}
+{"start":"2026-10-02T15:21:15,987430971+00:00","end":"2026-10-02T15:23:16,987314127+00:00","label":"Web Attack - Sql Injection","target":"dvwa","pace":2}
+{"start":"2026-10-02T15:23:37,991894572+00:00","end":"2026-10-02T15:23:58,994968844+00:00","label":"Web Attack - XSS","target":"dvwa","pace":0}
+{"start":"2026-10-02T15:24:23,998030271+00:00","end":"2026-10-02T15:26:24,998798659+00:00","label":"Web Attack - Brute Force","target":"dvwa","pace":2}
+{"start":"2026-10-02T15:26:56,011970047+00:00","end":"2026-10-02T15:27:57,017058098+00:00","label":"Web Attack - XSS","target":"dvwa","pace":0.5}
+{"start":"2026-10-02T15:28:18,020852900+00:00","end":"2026-10-02T15:29:19,023139399+00:00","label":"Web Attack - Sql Injection","target":"dvwa","pace":0.5}
+{"start":"2026-10-02T15:29:49,025636609+00:00","end":"2026-10-02T15:31:50,026520199+00:00","label":"Web Attack - XSS","target":"dvwa","pace":2}
+{"start":"2026-10-02T15:32:08,029112890+00:00","end":"2026-10-02T15:32:29,032642834+00:00","label":"Web Attack - Sql Injection","target":"dvwa","pace":0}
+{"start":"2026-10-02T15:32:55,035643043+00:00","end":"2026-10-02T15:33:36,041332317+00:00","label":"Web Attack - Brute Force","target":"dvwa","pace":0.1}
+{"start":"2026-10-02T15:33:57,044654783+00:00","end":"2026-10-02T15:34:58,055722797+00:00","label":"Web Attack - Brute Force","target":"dvwa","pace":0.5}
+{"start":"2026-10-02T15:35:26,058279838+00:00","end":"2026-10-02T15:36:07,062012500+00:00","label":"Web Attack - Sql Injection","target":"dvwa","pace":0.1}
+{"start":"2026-10-02T15:36:39,065099228+00:00","end":"2026-10-02T15:37:20,069084619+00:00","label":"Web Attack - XSS","target":"dvwa","pace":0.1}

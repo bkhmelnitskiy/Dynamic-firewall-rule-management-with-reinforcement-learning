@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Dane (za duze do repo)
+data/raw/
+data/processed/
+*.pcap
+*.csv
+*.parquet
+
+# Eksperymenty / modele
+experiments/
+*.zip
+*.pkl
+runs/
+
+# Wyniki posrednie
+results/*.png
+results/*.pdf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

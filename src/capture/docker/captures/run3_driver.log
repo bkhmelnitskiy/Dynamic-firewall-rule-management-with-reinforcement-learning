@@ -1,0 +1,249 @@
+[lab3] Odtwarzam kontenery (10 hostow + ofiara + sensor)
+ Image lab-attacker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 602B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from attacker.Dockerfile
+#2 transferring dockerfile: 1.00kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/kalilinux/kali-rolling:latest
+#3 ...
+
+#4 [auth] kalilinux/kali-rolling:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/kalilinux/kali-rolling:latest
+#3 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/kalilinux/kali-rolling:latest@sha256:ea20024e16833dab1a5337f5998602f3b81f8a38f3b0995dda272c83a1b0c1b9
+#6 resolve docker.io/kalilinux/kali-rolling:latest@sha256:ea20024e16833dab1a5337f5998602f3b81f8a38f3b0995dda272c83a1b0c1b9 0.0s done
+#6 DONE 0.1s
+
+#7 [2/5] RUN echo "deb http://kali.download/kali kali-rolling main contrib non-free non-free-firmware"         > /etc/apt/sources.list
+#7 CACHED
+
+#8 [3/5] RUN apt-get update && apt-get install -y --no-install-recommends         nmap         hydra         sqlmap         curl         wordlists         ca-certificates     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/5] RUN [ -f /usr/share/wordlists/rockyou.txt.gz ] && gunzip -f /usr/share/wordlists/rockyou.txt.gz || true
+#9 CACHED
+
+#10 [5/5] WORKDIR /attacker
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:71714aaeeac9f19d6a45ed4327bfb91fa74129dd32a01c9e97d96e53fb4fc224 done
+#11 exporting config sha256:fab9cf66ba0bb223d05fa879759f26621f4960057f79758ece6e5bd65cad5899 done
+#11 exporting attestation manifest sha256:2ddf6728ed89263009bcd3e06b22607ae9843e9b31393cd5d8b640ff7caa0d3f 0.0s done
+#11 exporting manifest list sha256:79e35a8d4e2db9ee1f8d1b1f17c2a12eff398f6c423b43318f580d55bb077c85
+#11 exporting manifest list sha256:79e35a8d4e2db9ee1f8d1b1f17c2a12eff398f6c423b43318f580d55bb077c85 0.0s done
+#11 naming to docker.io/library/lab-attacker:latest done
+#11 unpacking to docker.io/library/lab-attacker:latest 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image lab-attacker Built 
+time="2026-10-26T17:26:09+01:00" level=warning msg="Found orphan containers (slow4, slow5, slow6, slow8, slow2, slow7, slow3, slow1, client, attacker) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container dvwa Recreate 
+ Container dvwa Recreated 
+ Container attacker1 Recreate 
+ Container attacker1 Recreated 
+ Container attacker2 Recreate 
+ Container attacker4 Recreate 
+ Container client1 Recreate 
+ Container client6 Recreate 
+ Container client4 Recreate 
+ Container client5 Recreate 
+ Container client2 Recreate 
+ Container attacker3 Recreate 
+ Container client3 Recreate 
+ Container client3 Recreated 
+ Container client2 Recreated 
+ Container client6 Recreated 
+ Container client5 Recreated 
+ Container client1 Recreated 
+ Container client4 Recreated 
+ Container attacker3 Recreated 
+ Container attacker2 Recreated 
+ Container attacker4 Recreated 
+ Container dvwa Starting 
+ Container dvwa Started 
+ Container attacker1 Starting 
+ Container attacker1 Started 
+ Container client5 Starting 
+ Container client1 Starting 
+ Container client4 Starting 
+ Container attacker2 Starting 
+ Container client3 Starting 
+ Container attacker3 Starting 
+ Container client6 Starting 
+ Container client2 Starting 
+ Container attacker4 Starting 
+ Container client5 Started 
+ Container client1 Started 
+ Container client4 Started 
+ Container attacker2 Started 
+ Container client3 Started 
+ Container attacker3 Started 
+ Container client6 Started 
+ Container client2 Started 
+ Container attacker4 Started 
+[lab3] Reset bazy (attacker1) + logowanie kazdego hosta (wlasne cookie)
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/dvwa_cookie.txt
+security=low; PHPSESSID=um7lta3f03v23v121p8iuph747
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker2.txt
+security=low; PHPSESSID=gc742c61hk473dflufmsv37o22
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker3.txt
+security=low; PHPSESSID=75prci8vv59hvnp2aqneuign30
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker4.txt
+security=low; PHPSESSID=79dgju0praah6kqe134mg97611
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client1.txt
+security=low; PHPSESSID=pq7g2l5no249g5vhqvsh4ke3e3
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client2.txt
+security=low; PHPSESSID=9ttgit1ljdc36lcbp2vnj9c0c3
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client3.txt
+security=low; PHPSESSID=1d1pkdbpaphtc3ni0gfqubu2s5
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client4.txt
+security=low; PHPSESSID=mi5v5vv2r3shd4qi72jils3nf4
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client5.txt
+security=low; PHPSESSID=rkv6lflt5r34vf6av9cgsdpc27
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client6.txt
+security=low; PHPSESSID=5m6an9laqu5lf26h5dckq9lks7
+{"victim":"172.18.0.2","attackers":{"attacker1":"172.18.0.3","attacker2":"172.18.0.11","attacker3":"172.18.0.14","attacker4":"172.18.0.18"},"clients":{"client1":"172.18.0.7","client2":"172.18.0.17","client3":"172.18.0.12","client4":"172.18.0.8","client5":"172.18.0.6","client6":"172.18.0.16"}}
+[lab3] Start sensora -> run3.pcap
+time="2026-10-26T17:26:29+01:00" level=warning msg="Found orphan containers (slow4, slow5, slow6, slow8, slow2, slow7, slow3, slow1, client, attacker) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container dvwa Running 
+ Container sensor Creating 
+ Container sensor Created 
+ Container sensor Starting 
+ Container sensor Started 
+[lab3] Ruch legalny: 3 uzytkownikow na kazdym z 6 klientow
+[lab3] Ataki rownolegle z 4 hostow (kazdy inny SEED, wlasny log)
+[lab3] Czekam na zakonczenie wszystkich atakujacych...
+[driver2] SEED=3003 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=3000 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=3001 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=3002 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] 16:27:15 START Web Attack - Brute Force (tempo=0.5 s, 60s)
+[driver2] 16:27:15 START Web Attack - Sql Injection (tempo=2 s, 120s)
+[driver2] 16:27:17 START Web Attack - Brute Force (tempo=0.5 s, 60s)
+[driver2] 16:27:20 START Web Attack - Sql Injection (tempo=2 s, 120s)
+[driver2] 16:28:36 START Web Attack - XSS (tempo=0.5 s, 60s)
+[driver2] 16:28:47 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 16:29:34 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 16:29:42 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 16:29:47 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 16:30:05 START Web Attack - Sql Injection (tempo=0.5 s, 60s)
+[driver2] 16:30:17 START Web Attack - Brute Force (tempo=2 s, 120s)
+[driver2] 16:30:28 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 16:30:51 START Web Attack - Sql Injection (tempo=0.5 s, 60s)
+[driver2] 16:31:25 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 16:31:30 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 16:32:05 START Web Attack - Sql Injection (tempo=2 s, 120s)
+[driver2] 16:32:14 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 16:32:30 START Web Attack - Sql Injection (tempo=0.5 s, 60s)
+[driver2] 16:32:52 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 16:32:55 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 16:33:41 START Web Attack - Brute Force (tempo=2 s, 120s)
+[driver2] 16:33:50 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 16:34:00 START Web Attack - XSS (tempo=0.5 s, 60s)
+[driver2] 16:34:21 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 16:35:06 START Web Attack - Brute Force (tempo=0.5 s, 60s)
+[driver2] 16:35:07 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 16:35:28 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 16:36:04 START Web Attack - XSS (tempo=0.5 s, 60s)
+[driver2] 16:36:13 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 16:36:21 START Web Attack - Brute Force (tempo=2 s, 120s)
+[driver2] 16:36:22 START Web Attack - Sql Injection (tempo=0.5 s, 60s)
+[driver2] 16:37:27 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 16:37:28 START Web Attack - Sql Injection (tempo=2 s, 120s)
+[driver2] 16:37:48 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 16:38:23 START Web Attack - XSS (tempo=2 s, 120s)
+[driver2] 16:38:27 START Web Attack - XSS (tempo=0.5 s, 60s)
+[driver2] 16:38:43 START Web Attack - XSS (tempo=2 s, 120s)
+[driver2] 16:39:49 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 16:40:02 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 16:40:30 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 16:40:54 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 16:41:09 START Web Attack - Brute Force (tempo=0.5 s, 60s)
+[driver2] 16:41:10 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 16:41:33 START Web Attack - XSS (tempo=2 s, 120s)
+[driver2] 16:41:49 START Web Attack - Brute Force (tempo=2 s, 120s)
+[driver2] 16:42:26 START Web Attack - XSS (tempo=2 s, 120s)
+[driver2] 16:42:35 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 16:43:48 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] Koniec. Okna: /captures/attack_log_attacker2.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker3.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker4.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker1.jsonl
+[lab3] Stop ruchu legalnego i sensora
+ Container client4 Stopping 
+ Container client3 Stopping 
+ Container client6 Stopping 
+ Container client5 Stopping 
+ Container client1 Stopping 
+ Container client2 Stopping 
+ Container client4 Stopped 
+ Container client3 Stopped 
+ Container client5 Stopped 
+ Container client1 Stopped 
+ Container client6 Stopped 
+ Container client2 Stopped 
+ Container sensor Stopping 
+ Container sensor Stopped 
+[lab3] Kontrola: statusy HTTP per host (ataki musza dostawac 200, nie 302 -> login)
+host       IP                odp.    2xx  ->login  inne
+attacker1  172.18.0.3        6064 100.0%     0.0%  
+attacker2  172.18.0.11       8918 100.0%     0.0%  
+attacker3  172.18.0.14       9236 100.0%     0.0%  
+attacker4  172.18.0.18       8981 100.0%     0.0%  
+client1    172.18.0.7        3456 100.0%     0.0%  
+client2    172.18.0.17       3441 100.0%     0.0%  
+client3    172.18.0.12       3333 100.0%     0.0%  
+client4    172.18.0.8        3394 100.0%     0.0%  
+client5    172.18.0.6        3506 100.0%     0.0%  
+client6    172.18.0.16       3433 100.0%     0.0%  
+[check] OK: wszystkie hosty dostaja poprawne odpowiedzi (sesje DVWA wazne)
+[lab3] Scalam logi okien atakow -> attack_log_run3.jsonl
+[lab3] Konwersja: sort pcap -> CICFlowMeter (poprawiony) -> etykiety po liscie IP
+Posortowano 547,219 pakietow -> src/capture/docker/captures/run3_sorted.pcap
+total 53764 flows
+[lab3] IP atakujacych: 172.18.0.3,172.18.0.11,172.18.0.14,172.18.0.18
+Zapisano: src\capture\docker\captures\engelen\run3_labeled.csv
+Rozklad klas:
+Label
+BENIGN                        20564
+Web Attack - Sql Injection    12040
+Web Attack - XSS              11504
+Web Attack - Brute Force       9651
+UNLABELED                         4
+Name: count, dtype: int64
+[lab3] Gotowe: /c/Users/khmel/Desktop/Praca Inżynierska/src/capture/docker/captures/engelen/run3_labeled.csv

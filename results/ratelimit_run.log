@@ -1,0 +1,18 @@
+  przeplywy 'Attempted': 11,979 -> drop
+[rl-limit] Distrinet 2,087,992 przeplywow, lab 53,759
+  20/140 konfiguracji (9s)
+  40/140 konfiguracji (17s)
+  60/140 konfiguracji (24s)
+  80/140 konfiguracji (34s)
+  100/140 konfiguracji (42s)
+  120/140 konfiguracji (52s)
+  140/140 konfiguracji (61s)
+
+=== Statyczny limit nftables: Distrinet -> lab run3 ===
+                           wariant  rate  burst  ban_s  recall  FPR  bal_acc  rec_0s  rec_0.1s  rec_0.5s  rec_2s  dn_bal_acc
+        limit (wybór na Distrinet)     5    100      0   0.756  0.0    0.878   0.911     0.165     0.000   0.000       0.945
+    limit+ban (wybór na Distrinet)   100     50    300   0.595  0.0    0.798   0.669     0.345     0.084   0.334       0.986
+             limit (poradnik 50/s)    50     50      0   0.431  0.0    0.715   0.534     0.000     0.000   0.000       0.901
+najlepszy na labie (górna granica)     5     50    300   0.941  0.0    0.971   0.988     0.923     0.318   0.540       0.887
+
+Zapisano: results/ratelimit_grid.csv, results/ratelimit_results.csv, C:\Users\khmel\Desktop\Praca Inżynierska\src\firewall\rulesets

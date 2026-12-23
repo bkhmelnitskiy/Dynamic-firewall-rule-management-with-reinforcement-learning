@@ -1,0 +1,24 @@
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+  LogReg       F1_CIC=0.921 recall_lab=1.000 FPR_lab=1.000 (10s)
+  NaiveBayes   F1_CIC=0.475 recall_lab=0.625 FPR_lab=1.000 (10s)
+  kNN (k=5)    F1_CIC=0.984 recall_lab=0.401 FPR_lab=0.078 (29s)
+  MLP          F1_CIC=0.992 recall_lab=0.046 FPR_lab=0.078 (23s)
+  LightGBM     F1_CIC=0.982 recall_lab=0.026 FPR_lab=0.078 (23s)
+  CatBoost     F1_CIC=0.996 recall_lab=0.029 FPR_lab=0.028 (37s)
+  RandomForest F1_CIC=0.996 recall_lab=0.000 FPR_lab=0.000 (116s)
+  XGBoost      F1_CIC=0.997 recall_lab=0.000 FPR_lab=0.000 (25s)
+  IsoForest    F1_CIC=0.663 recall_lab=0.620 FPR_lab=1.000
+
+=== Trening CIC-IDS2017 -> test CIC (100k) i lab; cechy: 77 (wszystkie) ===
+                      n_train  F1_CIC  FPR_CIC  recall_lab  FPR_lab  bal_acc_lab  rec_Brute Force  rec_Sql Injection  rec_XSS   czas_s
+model                                                                                                                                 
+LogReg                 300000   0.921    0.029       1.000    1.000        0.500            1.000              1.000    1.000   10.078
+NaiveBayes            1764558   0.475    0.438       0.625    1.000        0.313            1.000              0.516    0.535    9.640
+kNN (k=5)              200000   0.984    0.002       0.401    0.078        0.661            0.066              0.486    0.495   29.091
+MLP                    300000   0.992    0.002       0.046    0.078        0.484            0.066              0.050    0.030   22.560
+LightGBM              1764558   0.982    0.006       0.026    0.078        0.474            0.066              0.002    0.029   22.618
+CatBoost              1764558   0.996    0.002       0.029    0.028        0.501            0.003              0.044    0.027   37.415
+RandomForest          1764558   0.996    0.001       0.000    0.000        0.500            0.000              0.000    0.000  116.097
+XGBoost               1764558   0.997    0.001       0.000    0.000        0.500            0.000              0.000    0.000   25.025
+IsoForest (anomalie)   500000   0.663    0.049       0.620    1.000        0.310            1.000              0.536    0.500    9.987

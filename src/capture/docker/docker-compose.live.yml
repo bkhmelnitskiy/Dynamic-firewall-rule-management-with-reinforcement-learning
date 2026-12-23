@@ -1,0 +1,65 @@
+# Pokaz na żywo: agent RL (fw-agent) steruje nftables na ofierze w czasie rzeczywistym.
+# Sterowanie: src/live/run_live_demo.sh (polecenia w README.md w katalogu głównym).
+# Osobny projekt i nazwy kontenerów live-*, więc nie koliduje z labami nagraniowymi run*.
+name: lab-live
+
+x-worker: &worker
+  image: lab-attacker
+  networks: [labnet]
+  volumes:
+    - ../attacker:/attacker
+    - ../benign:/benign
+    - ./captures:/captures
+  command: sleep infinity
+  depends_on: [dvwa]
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: live-dvwa
+    networks: [labnet]
+    ports:
+      - "8080:80"
+
+  fw-agent:
+    build:
+      context: ../../live
+      dockerfile: fw-agent.Dockerfile
+    image: lab-fw-agent
+    container_name: live-fw-agent
+    network_mode: "service:dvwa"
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ../../..:/project:ro
+      - ./captures:/captures
+    command: >
+      python3 /project/src/live/live_agent.py
+      --policy /project/experiments/live/policy_${POLICY:-a2c_avail_s43}.npz
+      --hosts /captures/live_hosts.json --log /captures/live_decisions.csv
+    depends_on: [dvwa]
+
+  attacker1:
+    <<: *worker
+    container_name: live-attacker1
+    working_dir: /attacker
+  slow1:
+    <<: *worker
+    container_name: live-slow1
+    working_dir: /attacker
+
+  client1:
+    <<: *worker
+    container_name: live-client1
+    working_dir: /benign
+  client3:
+    <<: *worker
+    container_name: live-client3
+    working_dir: /benign
+  client4:
+    <<: *worker
+    container_name: live-client4
+    working_dir: /benign
+
+networks:
+  labnet:
+    driver: bridge

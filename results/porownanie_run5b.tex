@@ -1,0 +1,23 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Metoda & Wariant & Recall & FPR & Bal.\ acc. & FPR max (klient) & Czas [\textmu s] \\
+\midrule
+nftables (statyczny) & limit (wybór na Distrinet) R=5/s B=100 T=0s & 0.000 & 0.000 & 0.500 & 0.000 & -- \\
+nftables (statyczny) & limit+ban (wybór na Distrinet) R=100/s B=50 T=300s & 0.000 & 0.000 & 0.500 & 0.000 & -- \\
+nftables (statyczny) & limit (poradnik 50/s) R=50/s B=50 T=0s & 0.000 & 0.000 & 0.500 & 0.000 & -- \\
+nftables (statyczny) & limit (wybór na train+val run5b) R=5/s B=50 T=0s & 0.000 & 0.000 & 0.500 & 0.000 & -- \\
+nftables (statyczny) & limit+ban (wybór na train+val run5b) R=1/s B=5 T=300s & 0.975 & 0.830 & 0.573 & 0.993 & -- \\
+ML RandomForest & trening: train & 1.000 & 0.155 & 0.923 & 0.974 & 17.3 \\
+ML XGBoost & trening: train & 1.000 & 0.157 & 0.921 & 0.986 & 1.0 \\
+ML LightGBM & trening: train & 1.000 & 0.158 & 0.921 & 0.990 & 2.8 \\
+ML RandomForest & trening: train+val & 0.998 & 0.028 & 0.985 & 0.174 & 4.1 \\
+ML XGBoost & trening: train+val & 0.998 & 0.014 & 0.992 & 0.082 & 0.9 \\
+ML LightGBM & trening: train+val & 0.998 & 0.014 & 0.992 & 0.079 & 2.8 \\
+RL A2C & security first, wybór po val (s46) & 0.996 & 0.154 & 0.921 & 0.937 & 93.5 \\
+RL PPO & security first, wybór po val (s44) & 0.995 & 0.171 & 0.912 & 0.990 & 93.5 \\
+RL A2C & balanced, wybór po val (s45) & 0.939 & 0.139 & 0.900 & 0.879 & 93.5 \\
+RL PPO & balanced, wybór po val (s44) & 0.986 & 0.160 & 0.913 & 0.980 & 93.5 \\
+RL A2C & availability first, wybór po val (s42) & 0.993 & 0.163 & 0.915 & 0.990 & 93.5 \\
+RL PPO & availability first, wybór po val (s43) & 0.998 & 0.159 & 0.919 & 0.974 & 93.5 \\
+\bottomrule
+\end{tabular}

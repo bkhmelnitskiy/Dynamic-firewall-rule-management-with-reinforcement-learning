@@ -1,0 +1,26 @@
+  przeplywy 'Attempted': 11,979 -> drop
+Zestaw cech 'all' (81): ['Flow Duration', 'Total Fwd Packet', 'Total Bwd packets', 'Total Length of Fwd Packet', 'Total Length of Bwd Packet', 'Fwd Packet Length Max', 'Fwd Packet Length Min', 'Fwd Packet Length Mean', 'Fwd Packet Length Std', 'Bwd Packet Length Max', 'Bwd Packet Length Min', 'Bwd Packet Length Mean', 'Bwd Packet Length Std', 'Flow Bytes/s', 'Flow Packets/s', 'Flow IAT Mean', 'Flow IAT Std', 'Flow IAT Max', 'Flow IAT Min', 'Fwd IAT Total', 'Fwd IAT Mean', 'Fwd IAT Std', 'Fwd IAT Max', 'Fwd IAT Min', 'Bwd IAT Total', 'Bwd IAT Mean', 'Bwd IAT Std', 'Bwd IAT Max', 'Bwd IAT Min', 'Fwd PSH Flags', 'Bwd PSH Flags', 'Fwd URG Flags', 'Bwd URG Flags', 'Fwd RST Flags', 'Bwd RST Flags', 'Fwd Header Length', 'Bwd Header Length', 'Fwd Packets/s', 'Bwd Packets/s', 'Packet Length Min', 'Packet Length Max', 'Packet Length Mean', 'Packet Length Std', 'Packet Length Variance', 'FIN Flag Count', 'SYN Flag Count', 'RST Flag Count', 'PSH Flag Count', 'ACK Flag Count', 'URG Flag Count', 'CWR Flag Count', 'ECE Flag Count', 'Down/Up Ratio', 'Average Packet Size', 'Fwd Segment Size Avg', 'Bwd Segment Size Avg', 'Fwd Bytes/Bulk Avg', 'Fwd Packet/Bulk Avg', 'Fwd Bulk Rate Avg', 'Bwd Bytes/Bulk Avg', 'Bwd Packet/Bulk Avg', 'Bwd Bulk Rate Avg', 'Subflow Fwd Packets', 'Subflow Fwd Bytes', 'Subflow Bwd Packets', 'Subflow Bwd Bytes', 'FWD Init Win Bytes', 'Bwd Init Win Bytes', 'Fwd Act Data Pkts', 'Fwd Seg Size Min', 'Active Mean', 'Active Std', 'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max', 'Idle Min', 'ICMP Code', 'ICMP Type', 'Total TCP Flow Time']
+  przeplywy 'Attempted': 11,979 -> drop
+Trening: CIC 1,461,593 + lab 0; test lab: 9,413 (BENIGN 1486)
+  LogReg       F1_CIC=0.981 recall_lab=0.998 FPR_lab=0.997 (5s)
+  NaiveBayes   F1_CIC=0.758 recall_lab=1.000 FPR_lab=1.000 (5s)
+  kNN (k=5)    F1_CIC=0.999 recall_lab=0.967 FPR_lab=0.953 (41s)
+  MLP          F1_CIC=0.999 recall_lab=0.893 FPR_lab=0.867 (9s)
+  LightGBM     F1_CIC=1.000 recall_lab=0.000 FPR_lab=0.000 (13s)
+  CatBoost     F1_CIC=1.000 recall_lab=0.000 FPR_lab=0.000 (24s)
+  RandomForest F1_CIC=1.000 recall_lab=0.000 FPR_lab=0.000 (109s)
+  XGBoost      F1_CIC=1.000 recall_lab=0.000 FPR_lab=0.000 (15s)
+  IsoForest    F1_CIC=0.765 recall_lab=0.999 FPR_lab=0.989
+
+=== zrodlo=distrinet, cechy=all, lab w treningu=0%; cech: 81 ===
+                      n_train  F1_CIC  FPR_CIC  recall_lab  FPR_lab  bal_acc_lab  rec_Brute Force  rec_Sql Injection  rec_XSS   czas_s
+model                                                                                                                                 
+LogReg                 300000   0.981    0.009       0.998    0.997        0.500            1.000              0.993    1.000    4.590
+NaiveBayes            1461593   0.758    0.187       1.000    1.000        0.500            1.000              1.000    1.000    5.103
+kNN (k=5)              200000   0.999    0.000       0.967    0.953        0.507            0.997              0.900    0.999   41.032
+MLP                    300000   0.999    0.000       0.893    0.867        0.513            0.995              0.812    0.866    9.235
+LightGBM              1461593   1.000    0.000       0.000    0.000        0.500            0.000              0.000    0.000   12.679
+CatBoost              1461593   1.000    0.000       0.000    0.000        0.500            0.000              0.000    0.000   24.235
+RandomForest          1461593   1.000    0.000       0.000    0.000        0.500            0.000              0.000    0.000  109.473
+XGBoost               1461593   1.000    0.000       0.000    0.000        0.500            0.000              0.000    0.000   15.127
+IsoForest (anomalie)   500000   0.765    0.052       0.999    0.989        0.505            1.000              0.997    1.000    5.871

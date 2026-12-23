@@ -1,0 +1,138 @@
+{
+  "model": "a2c_balanced_s46",
+  "n_decisions": 7137,
+  "setup_ms": 0.7101740000052814,
+  "replay_wall_s": 0.21256608100003405,
+  "n_ops": 6033,
+  "latency_ms": {
+    "agent_inference": {
+      "n": 7137,
+      "median": 0.09249999857274815,
+      "p95": 0.14419999934034422,
+      "p99": 0.22710000121151097,
+      "max": 40.38600000058068,
+      "mean": 0.10582079303342525
+    },
+    "nft_add": {
+      "n": 0
+    },
+    "nft_del": {
+      "n": 0
+    },
+    "nft_once": {
+      "n": 6033,
+      "median": 0.030361000028733542,
+      "p95": 0.050772999998116575,
+      "p99": 0.082290000023022,
+      "max": 0.16041100002439634,
+      "mean": 0.03339388297691918
+    },
+    "nft_libnftables_all": {
+      "n": 6033,
+      "median": 0.030361000028733542,
+      "p95": 0.050772999998116575,
+      "p99": 0.082290000023022,
+      "max": 0.16041100002439634,
+      "mean": 0.03339388297691918
+    },
+    "nft_subprocess_add": {
+      "n": 100,
+      "median": 1.3240900000255351,
+      "p95": 1.8073429999958535,
+      "p99": 35.63515199999756,
+      "max": 35.63515199999756,
+      "mean": 1.703897870002038
+    }
+  },
+  "consistency": {
+    "checks": 25,
+    "mismatches": 0,
+    "final_ban": [],
+    "expected_ban": []
+  },
+  "functional": {
+    "hosts": [
+      {
+        "ip": "172.18.0.18",
+        "expected_blocked": false,
+        "connected": true,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.19",
+        "expected_blocked": false,
+        "connected": true,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.20",
+        "expected_blocked": false,
+        "connected": true,
+        "correct": true
+      },
+      {
+        "ip": "172.18.0.9",
+        "expected_blocked": false,
+        "connected": true,
+        "correct": true
+      }
+    ],
+    "once_probe": "172.18.0.18",
+    "once_blocked_during": true,
+    "once_allowed_after_timeout": true,
+    "counters": [
+      {
+        "set": "rl_ban",
+        "packets": 0
+      },
+      {
+        "set": "rl_once",
+        "packets": 1
+      }
+    ]
+  },
+  "enforcement": [
+    {
+      "wariant": "symulacja (decyzja blokuje biezacy przeplyw)",
+      "recall": 0.9883682830930537,
+      "FPR": 0.0,
+      "bal_acc": 0.9941841415465269
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 0 s",
+      "recall": 0.0,
+      "FPR": 0.0,
+      "bal_acc": 0.5
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 1 s",
+      "recall": 0.8343709043250328,
+      "FPR": 0.0,
+      "bal_acc": 0.9171854521625165
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 2 s",
+      "recall": 0.8636959370904325,
+      "FPR": 0.0,
+      "bal_acc": 0.9318479685452162
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 5 s",
+      "recall": 0.9557667103538663,
+      "FPR": 0.0,
+      "bal_acc": 0.9778833551769331
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 10 s",
+      "recall": 0.9919724770642202,
+      "FPR": 0.0,
+      "bal_acc": 0.9959862385321101
+    },
+    {
+      "wariant": "nftables, BLOCK = @rl_once z timeoutem 30 s",
+      "recall": 0.9939384010484927,
+      "FPR": 0.0,
+      "bal_acc": 0.9969692005242463
+    }
+  ]
+}

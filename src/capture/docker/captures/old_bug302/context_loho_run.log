@@ -1,0 +1,245 @@
+Lab run3: {'BENIGN': 20877, 'Web Attack - Brute Force': 20157, 'Web Attack - XSS': 19562, 'Web Attack - Sql Injection': 15453}
+Hosty (liczba przeplywow): {'attacker1': 13944, 'attacker2': 13826, 'attacker4': 13756, 'attacker3': 13646, 'client1': 3558, 'client3': 3538, 'client5': 3513, 'client4': 3459, 'client2': 3433, 'client6': 3375, 'other': 1}
+Tempo ataku: {0.0: 48565, 0.1: 4458, 0.5: 1435, 2.0: 714}
+
+=== E2: leave-one-host-out w labie ===
+  RandomForest flow      rec=0.974 FPR=0.051 bal=0.961
+  XGBoost      flow      rec=0.967 FPR=0.046 bal=0.960
+  LightGBM     flow      rec=0.976 FPR=0.052 bal=0.962
+  RandomForest ctx       rec=1.000 FPR=0.000 bal=1.000
+  XGBoost      ctx       rec=1.000 FPR=0.000 bal=1.000
+  LightGBM     ctx       rec=1.000 FPR=0.000 bal=1.000
+  RandomForest flow+ctx  rec=1.000 FPR=0.000 bal=1.000
+  XGBoost      flow+ctx  rec=1.000 FPR=0.000 bal=1.000
+  LightGBM     flow+ctx  rec=1.000 FPR=0.001 bal=1.000
+
+=== E1: Distrinet -> lab (glowny protokol) ===
+  przeplywy 'Attempted': 11,979 -> drop
+Distrinet + kontekst: 2,087,992 wierszy (9s)
+  RandomForest flow      rec=0.000 FPR=0.000 bal=0.500 | tempo 0.00/0.00/0.00/0.00
+  XGBoost      flow      rec=0.000 FPR=0.000 bal=0.500 | tempo 0.00/0.00/0.00/0.00
+  LightGBM     flow      rec=0.000 FPR=0.036 bal=0.482 | tempo 0.00/0.00/0.00/0.00
+  RandomForest ctx       rec=0.859 FPR=0.000 bal=0.930 | tempo 0.98/0.01/0.01/0.00
+  XGBoost      ctx       rec=0.908 FPR=0.000 bal=0.954 | tempo 0.99/0.46/0.09/0.00
+  LightGBM     ctx       rec=0.951 FPR=0.005 bal=0.973 | tempo 0.99/0.74/0.41/0.50
+  RandomForest flow+ctx  rec=0.822 FPR=0.036 bal=0.893 | tempo 0.93/0.01/0.01/0.00
+  XGBoost      flow+ctx  rec=0.859 FPR=0.020 bal=0.920 | tempo 0.97/0.01/0.01/0.29
+  LightGBM     flow+ctx  rec=0.868 FPR=0.009 bal=0.930 | tempo 0.98/0.01/0.02/0.64
+
+            eksperyment         model     cechy  recall    FPR  bal_acc  rec_tempo_0s  rec_tempo_0.1s  rec_tempo_0.5s  rec_tempo_2s  rec_Brute Force  rec_Sql Injection  rec_XSS        n
+0              E2 LOHO  RandomForest      flow   0.974  0.051    0.961         0.990           0.863           0.843         0.825            0.957              0.991    0.978      NaN
+1    E2 host=attacker1  RandomForest      flow   0.976    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+2    E2 host=attacker2  RandomForest      flow   0.979    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+3    E2 host=attacker3  RandomForest      flow   0.966    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+4    E2 host=attacker4  RandomForest      flow   0.975    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+5      E2 host=client1  RandomForest      flow     NaN  0.043      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+6      E2 host=client2  RandomForest      flow     NaN  0.055      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+7      E2 host=client3  RandomForest      flow     NaN  0.050      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+8      E2 host=client4  RandomForest      flow     NaN  0.053      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+9      E2 host=client5  RandomForest      flow     NaN  0.052      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+10     E2 host=client6  RandomForest      flow     NaN  0.054      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+11       E2 host=other  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+12             E2 LOHO       XGBoost      flow   0.967  0.046    0.960         0.988           0.826           0.808         0.779            0.944              0.988    0.974      NaN
+13   E2 host=attacker1       XGBoost      flow   0.968    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+14   E2 host=attacker2       XGBoost      flow   0.974    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+15   E2 host=attacker3       XGBoost      flow   0.958    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+16   E2 host=attacker4       XGBoost      flow   0.968    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+17     E2 host=client1       XGBoost      flow     NaN  0.036      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+18     E2 host=client2       XGBoost      flow     NaN  0.050      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+19     E2 host=client3       XGBoost      flow     NaN  0.045      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+20     E2 host=client4       XGBoost      flow     NaN  0.047      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+21     E2 host=client5       XGBoost      flow     NaN  0.051      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+22     E2 host=client6       XGBoost      flow     NaN  0.049      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+23       E2 host=other       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+24             E2 LOHO      LightGBM      flow   0.976  0.052    0.962         0.991           0.872           0.846         0.832            0.959              0.991    0.980      NaN
+25   E2 host=attacker1      LightGBM      flow   0.976    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+26   E2 host=attacker2      LightGBM      flow   0.981    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+27   E2 host=attacker3      LightGBM      flow   0.970    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+28   E2 host=attacker4      LightGBM      flow   0.976    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+29     E2 host=client1      LightGBM      flow     NaN  0.041      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+30     E2 host=client2      LightGBM      flow     NaN  0.057      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+31     E2 host=client3      LightGBM      flow     NaN  0.050      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+32     E2 host=client4      LightGBM      flow     NaN  0.051      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+33     E2 host=client5      LightGBM      flow     NaN  0.058      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+34     E2 host=client6      LightGBM      flow     NaN  0.055      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+35       E2 host=other      LightGBM      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+36             E2 LOHO  RandomForest       ctx   1.000  0.000    1.000         1.000           1.000           1.000         0.997            1.000              1.000    1.000      NaN
+37   E2 host=attacker1  RandomForest       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+38   E2 host=attacker2  RandomForest       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+39   E2 host=attacker3  RandomForest       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+40   E2 host=attacker4  RandomForest       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+41     E2 host=client1  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+42     E2 host=client2  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+43     E2 host=client3  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+44     E2 host=client4  RandomForest       ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+45     E2 host=client5  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+46     E2 host=client6  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+47       E2 host=other  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+48             E2 LOHO       XGBoost       ctx   1.000  0.000    1.000         1.000           1.000           0.997         1.000            1.000              1.000    1.000      NaN
+49   E2 host=attacker1       XGBoost       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+50   E2 host=attacker2       XGBoost       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+51   E2 host=attacker3       XGBoost       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+52   E2 host=attacker4       XGBoost       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+53     E2 host=client1       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+54     E2 host=client2       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+55     E2 host=client3       XGBoost       ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+56     E2 host=client4       XGBoost       ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+57     E2 host=client5       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+58     E2 host=client6       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+59       E2 host=other       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+60             E2 LOHO      LightGBM       ctx   1.000  0.000    1.000         1.000           1.000           0.997         0.999            1.000              1.000    1.000      NaN
+61   E2 host=attacker1      LightGBM       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+62   E2 host=attacker2      LightGBM       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+63   E2 host=attacker3      LightGBM       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+64   E2 host=attacker4      LightGBM       ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+65     E2 host=client1      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+66     E2 host=client2      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+67     E2 host=client3      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+68     E2 host=client4      LightGBM       ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+69     E2 host=client5      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+70     E2 host=client6      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+71       E2 host=other      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+72             E2 LOHO  RandomForest  flow+ctx   1.000  0.000    1.000         1.000           1.000           1.000         1.000            1.000              1.000    1.000      NaN
+73   E2 host=attacker1  RandomForest  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+74   E2 host=attacker2  RandomForest  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+75   E2 host=attacker3  RandomForest  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+76   E2 host=attacker4  RandomForest  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+77     E2 host=client1  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+78     E2 host=client2  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+79     E2 host=client3  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+80     E2 host=client4  RandomForest  flow+ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+81     E2 host=client5  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+82     E2 host=client6  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+83       E2 host=other  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+84             E2 LOHO       XGBoost  flow+ctx   1.000  0.000    1.000         1.000           1.000           0.997         1.000            1.000              1.000    1.000      NaN
+85   E2 host=attacker1       XGBoost  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+86   E2 host=attacker2       XGBoost  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+87   E2 host=attacker3       XGBoost  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+88   E2 host=attacker4       XGBoost  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+89     E2 host=client1       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+90     E2 host=client2       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+91     E2 host=client3       XGBoost  flow+ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+92     E2 host=client4       XGBoost  flow+ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+93     E2 host=client5       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+94     E2 host=client6       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+95       E2 host=other       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+96             E2 LOHO      LightGBM  flow+ctx   1.000  0.001    1.000         1.000           1.000           0.999         1.000            1.000              1.000    1.000      NaN
+97   E2 host=attacker1      LightGBM  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+98   E2 host=attacker2      LightGBM  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+99   E2 host=attacker3      LightGBM  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+100  E2 host=attacker4      LightGBM  flow+ctx   1.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+101    E2 host=client1      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+102    E2 host=client2      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+103    E2 host=client3      LightGBM  flow+ctx     NaN  0.004      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+104    E2 host=client4      LightGBM  flow+ctx     NaN  0.001      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+105    E2 host=client5      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+106    E2 host=client6      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+107      E2 host=other      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+108         E1 DN->lab  RandomForest      flow   0.000  0.000    0.500         0.000           0.000           0.000         0.000            0.000              0.000    0.000      NaN
+109  E1 host=attacker1  RandomForest      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+110  E1 host=attacker2  RandomForest      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+111  E1 host=attacker3  RandomForest      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+112  E1 host=attacker4  RandomForest      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+113    E1 host=client1  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+114    E1 host=client2  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+115    E1 host=client3  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+116    E1 host=client4  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+117    E1 host=client5  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+118    E1 host=client6  RandomForest      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+119      E1 host=other  RandomForest      flow     NaN  1.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+120         E1 DN->lab       XGBoost      flow   0.000  0.000    0.500         0.000           0.000           0.000         0.000            0.000              0.000    0.000      NaN
+121  E1 host=attacker1       XGBoost      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+122  E1 host=attacker2       XGBoost      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+123  E1 host=attacker3       XGBoost      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+124  E1 host=attacker4       XGBoost      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+125    E1 host=client1       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+126    E1 host=client2       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+127    E1 host=client3       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+128    E1 host=client4       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+129    E1 host=client5       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+130    E1 host=client6       XGBoost      flow     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+131      E1 host=other       XGBoost      flow     NaN  1.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+132         E1 DN->lab      LightGBM      flow   0.000  0.036    0.482         0.000           0.000           0.000         0.000            0.000              0.000    0.000      NaN
+133  E1 host=attacker1      LightGBM      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+134  E1 host=attacker2      LightGBM      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+135  E1 host=attacker3      LightGBM      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+136  E1 host=attacker4      LightGBM      flow   0.000    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+137    E1 host=client1      LightGBM      flow     NaN  0.038      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+138    E1 host=client2      LightGBM      flow     NaN  0.034      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+139    E1 host=client3      LightGBM      flow     NaN  0.029      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+140    E1 host=client4      LightGBM      flow     NaN  0.041      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+141    E1 host=client5      LightGBM      flow     NaN  0.035      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+142    E1 host=client6      LightGBM      flow     NaN  0.037      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+143      E1 host=other      LightGBM      flow     NaN  1.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+144         E1 DN->lab  RandomForest       ctx   0.859  0.000    0.930         0.976           0.006           0.008         0.003            0.872              0.835    0.866      NaN
+145  E1 host=attacker1  RandomForest       ctx   0.867    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+146  E1 host=attacker2  RandomForest       ctx   0.860    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+147  E1 host=attacker3  RandomForest       ctx   0.855    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+148  E1 host=attacker4  RandomForest       ctx   0.856    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+149    E1 host=client1  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+150    E1 host=client2  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+151    E1 host=client3  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+152    E1 host=client4  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+153    E1 host=client5  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+154    E1 host=client6  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+155      E1 host=other  RandomForest       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+156         E1 DN->lab       XGBoost       ctx   0.908  0.000    0.954         0.987           0.459           0.086         0.003            0.880              0.904    0.940      NaN
+157  E1 host=attacker1       XGBoost       ctx   0.927    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+158  E1 host=attacker2       XGBoost       ctx   0.917    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+159  E1 host=attacker3       XGBoost       ctx   0.873    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+160  E1 host=attacker4       XGBoost       ctx   0.914    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+161    E1 host=client1       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+162    E1 host=client2       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+163    E1 host=client3       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+164    E1 host=client4       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+165    E1 host=client5       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+166    E1 host=client6       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+167      E1 host=other       XGBoost       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+168         E1 DN->lab      LightGBM       ctx   0.951  0.005    0.973         0.993           0.737           0.415         0.500            0.935              0.947    0.972      NaN
+169  E1 host=attacker1      LightGBM       ctx   0.957    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+170  E1 host=attacker2      LightGBM       ctx   0.966    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+171  E1 host=attacker3      LightGBM       ctx   0.925    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+172  E1 host=attacker4      LightGBM       ctx   0.956    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+173    E1 host=client1      LightGBM       ctx     NaN  0.005      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+174    E1 host=client2      LightGBM       ctx     NaN  0.004      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+175    E1 host=client3      LightGBM       ctx     NaN  0.006      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+176    E1 host=client4      LightGBM       ctx     NaN  0.004      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+177    E1 host=client5      LightGBM       ctx     NaN  0.006      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+178    E1 host=client6      LightGBM       ctx     NaN  0.002      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+179      E1 host=other      LightGBM       ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+180         E1 DN->lab  RandomForest  flow+ctx   0.822  0.036    0.893         0.933           0.006           0.009         0.003            0.839              0.797    0.823      NaN
+181  E1 host=attacker1  RandomForest  flow+ctx   0.848    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+182  E1 host=attacker2  RandomForest  flow+ctx   0.822    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+183  E1 host=attacker3  RandomForest  flow+ctx   0.799    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+184  E1 host=attacker4  RandomForest  flow+ctx   0.817    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+185    E1 host=client1  RandomForest  flow+ctx     NaN  0.038      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+186    E1 host=client2  RandomForest  flow+ctx     NaN  0.034      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+187    E1 host=client3  RandomForest  flow+ctx     NaN  0.029      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+188    E1 host=client4  RandomForest  flow+ctx     NaN  0.041      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+189    E1 host=client5  RandomForest  flow+ctx     NaN  0.035      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+190    E1 host=client6  RandomForest  flow+ctx     NaN  0.037      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+191      E1 host=other  RandomForest  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+192         E1 DN->lab       XGBoost  flow+ctx   0.859  0.020    0.920         0.970           0.008           0.013         0.286            0.862              0.842    0.870      NaN
+193  E1 host=attacker1       XGBoost  flow+ctx   0.871    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+194  E1 host=attacker2       XGBoost  flow+ctx   0.865    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+195  E1 host=attacker3       XGBoost  flow+ctx   0.839    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+196  E1 host=attacker4       XGBoost  flow+ctx   0.859    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+197    E1 host=client1       XGBoost  flow+ctx     NaN  0.021      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+198    E1 host=client2       XGBoost  flow+ctx     NaN  0.020      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+199    E1 host=client3       XGBoost  flow+ctx     NaN  0.019      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+200    E1 host=client4       XGBoost  flow+ctx     NaN  0.019      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+201    E1 host=client5       XGBoost  flow+ctx     NaN  0.022      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+202    E1 host=client6       XGBoost  flow+ctx     NaN  0.017      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+203      E1 host=other       XGBoost  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0
+204         E1 DN->lab      LightGBM  flow+ctx   0.868  0.009    0.930         0.976           0.011           0.020         0.640            0.878              0.848    0.875      NaN
+205  E1 host=attacker1      LightGBM  flow+ctx   0.878    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13944.0
+206  E1 host=attacker2      LightGBM  flow+ctx   0.873    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13826.0
+207  E1 host=attacker3      LightGBM  flow+ctx   0.853    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13646.0
+208  E1 host=attacker4      LightGBM  flow+ctx   0.869    NaN      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN  13756.0
+209    E1 host=client1      LightGBM  flow+ctx     NaN  0.009      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3558.0
+210    E1 host=client2      LightGBM  flow+ctx     NaN  0.011      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3433.0
+211    E1 host=client3      LightGBM  flow+ctx     NaN  0.010      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3538.0
+212    E1 host=client4      LightGBM  flow+ctx     NaN  0.010      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3459.0
+213    E1 host=client5      LightGBM  flow+ctx     NaN  0.007      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3513.0
+214    E1 host=client6      LightGBM  flow+ctx     NaN  0.008      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN   3375.0
+215      E1 host=other      LightGBM  flow+ctx     NaN  0.000      NaN           NaN             NaN             NaN           NaN              NaN                NaN      NaN      1.0

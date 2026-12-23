@@ -1,0 +1,34 @@
+[
+  {
+    "name": "RandomForest",
+    "detection_rate_TPR": 0.9976041715601071,
+    "false_positive_rate_FPR": 0.0012171489122029919,
+    "precision": 0.9940318767992136,
+    "recall": 0.9976041715601071,
+    "f1": 0.9958148204593147,
+    "confusion": {
+      "tn": 418502,
+      "fp": 510,
+      "fn": 204,
+      "tp": 84944
+    },
+    "train_time_s": 109.4,
+    "latency_ms_per_sample": 0.00163
+  },
+  {
+    "name": "XGBoost",
+    "detection_rate_TPR": 0.9993070888335603,
+    "false_positive_rate_FPR": 0.0011885101142688037,
+    "precision": 0.9941813593185881,
+    "recall": 0.9993070888335603,
+    "f1": 0.9967376343456233,
+    "confusion": {
+      "tn": 418514,
+      "fp": 498,
+      "fn": 59,
+      "tp": 85089
+    },
+    "train_time_s": 20.2,
+    "latency_ms_per_sample": 0.00058
+  }
+]

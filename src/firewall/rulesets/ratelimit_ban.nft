@@ -1,0 +1,21 @@
+#!/usr/sbin/nft -f
+# Wygenerowane przez src/firewall/ratelimit_rules.py
+# Baza: wiki.nftables.org "Simple ruleset for a server"; limit: wiki "Meters".
+flush ruleset
+
+table inet firewall {
+    set ban { type ipv4_addr; flags dynamic, timeout; timeout 300s; }
+
+    chain inbound {
+        type filter hook input priority 0; policy drop;
+        ct state vmap { established : accept, related : accept, invalid : drop }
+        iifname lo accept
+        ip saddr @ban drop
+        ct state new meter conn_rl { ip saddr limit rate over 100/second burst 50 packets } add @ban { ip saddr timeout 300s } drop
+        tcp dport { 22, 80, 443 } accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+}

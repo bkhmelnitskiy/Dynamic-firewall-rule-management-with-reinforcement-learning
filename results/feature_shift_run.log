@@ -1,0 +1,67 @@
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+>>> Trening RF i XGBoost (jak w baseline)...
+
+=== Waznosc cech (top 15 wg sredniej rangi RF+XGB) ===
+                             rf_impurity  xgb_gain  rf_perm_f1  xgb_perm_f1  rank_mean
+Bwd Packet Length Std             0.0673    0.4042      0.0001       0.0199        1.0
+Average Packet Size               0.0659    0.2153      0.0002       0.0447        2.0
+Max Packet Length                 0.0486    0.0712      0.0000       0.0126        4.5
+Packet Length Variance            0.0619    0.0111     -0.0000       0.0000        6.0
+Bwd Packet Length Mean            0.0503    0.0178     -0.0001      -0.0001        6.5
+Packet Length Std                 0.0515    0.0097     -0.0001      -0.0002        7.5
+Fwd Packet Length Max             0.0212    0.0453      0.0000      -0.0001       10.5
+Total Length of Bwd Packets       0.0257    0.0104     -0.0002       0.0000       11.5
+Init_Win_bytes_backward           0.0297    0.0075      0.0044       0.0361       12.0
+Subflow Bwd Bytes                 0.0276    0.0078     -0.0001       0.0000       12.5
+Bwd Header Length                 0.0145    0.0586     -0.0003       0.0304       13.5
+Fwd Header Length                 0.0151    0.0223      0.0001       0.0003       14.0
+Fwd Header Length.1               0.0166    0.0085      0.0005      -0.0002       15.5
+Min Packet Length                 0.0189    0.0060      0.0000      -0.0000       16.0
+Total Length of Fwd Packets       0.0221    0.0046     -0.0001      -0.0003       17.5
+
+Recall na labie: RF=0.000  XGB=0.000
+Bias (log-odds bazowe): 0.01
+
+=== Sredni wklad cech do log-odds 'atak' (XGB): lab vs CIC web-atak; top 12 wg |roznicy| ===
+                             shap_lab_atk  shap_cic_web  roznica
+Init_Win_bytes_backward             -6.23          0.43    -6.67
+Bwd Packet Length Std                3.43         -0.04     3.47
+Init_Win_bytes_forward              -2.30          0.51    -2.81
+Fwd IAT Min                         -0.13          2.13    -2.26
+Total Length of Bwd Packets         -1.60         -0.09    -1.51
+Average Packet Size                 -0.32          0.80    -1.12
+Fwd Header Length                    0.15          1.11    -0.95
+Fwd Packet Length Max               -0.18          0.62    -0.80
+Flow IAT Min                        -0.30          0.31    -0.61
+Fwd IAT Total                       -0.11          0.41    -0.52
+Fwd IAT Max                         -0.06          0.35    -0.41
+PSH Flag Count                       0.01          0.41    -0.39
+Suma log-odds: lab atak=-9.27, CIC web=8.07
+
+=== Mediany i % zer kluczowych cech ===
+                             CIC_benign  CIC_web_atk  LAB_benign    LAB_atk  zero%_CIC_benign  zero%_CIC_web_atk  zero%_LAB_benign  zero%_LAB_atk  lab_poza_q05_q95_%
+Bwd Packet Length Std               0.0          0.0      2405.0     2323.5              73.8               91.3               0.0           37.9                60.0
+Average Packet Size                78.2          0.0       553.1      537.8              12.4               91.3               0.0           37.9                60.0
+Max Packet Length                  99.0          0.0      4810.0     4647.0              12.4               91.3               0.0           37.9                60.0
+Packet Length Variance            940.8          0.0   2298475.1  2143190.8              23.4               91.3               0.0           37.9                60.0
+Bwd Packet Length Mean             83.6          0.0      1202.5     1161.8              22.7               91.3               0.0           37.9                60.0
+Packet Length Std                  30.7          0.0      1516.1     1464.0              23.4               91.3               0.0           37.9                60.0
+Fwd Packet Length Max              41.0          0.0       159.0      194.0              12.9               91.3               0.0           37.9                 0.0
+Total Length of Bwd Packets       144.0          0.0      4810.0     4647.0              22.7               91.3               0.0           37.9                60.0
+Init_Win_bytes_backward            -1.0      28960.0       508.0      508.0               5.1                0.0               0.0            0.0                 0.0
+Subflow Bwd Bytes                 144.0          0.0         0.0        0.0              22.7               91.3              92.2           95.4                 4.5
+Total Backward Packets              2.0          1.0         4.0        4.0              11.8                0.8               0.0            0.0                 3.2
+Flow Duration                   39979.0    5487328.0      1687.0     1102.0               0.0                0.0               0.0            0.0                42.3
+
+=== Udzial przeplywow 'pustych' (0 B od serwera) ===
+  CIC_benign    22.7%  (n=2095057)
+  CIC_web_atk   91.3%  (n=2143)
+  LAB_benign     0.0%  (n=396)
+  LAB_atk       37.9%  (n=14518)
+  CIC Web Attack - Brute Force     pustych  89.7%  (n=1470)
+  CIC Web Attack - Sql Injection   pustych  42.9%  (n=21)
+  CIC Web Attack - XSS             pustych  96.3%  (n=652)
+
+XGB na web-atakach CIC (caly zbior, w tym trening): puste recall=0.991, niepuste recall=0.973 (n niepustych=187)
+
+Zapisano: C:\Users\khmel\Desktop\Praca Inżynierska\results\feature_importance.csv, C:\Users\khmel\Desktop\Praca Inżynierska\results\feature_shift.csv

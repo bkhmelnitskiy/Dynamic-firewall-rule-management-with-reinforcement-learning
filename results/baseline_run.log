@@ -1,0 +1,27 @@
+>>> Wczytuje dane...
+Wczytuje cache: C:\Users\khmel\Desktop\Praca Inżynierska\data\processed\cicids_clean.parquet
+Usuwam kolumny-identyfikatory (anty-leakage): ['Destination Port']
+Train=(1764558, 77), Val=(252080, 77), Test=(504160, 77)
+Cechy uzyte: 77
+
+>>> Trenuje Random Forest...
+
+=== RandomForest ===
+  Wykrywalnosc (TPR): 0.9976
+  Falszywe alarmy (FPR): 0.0012
+  F1: 0.9958
+  Macierz: TP=84944 FP=510 FN=204 TN=418502
+
+>>> Trenuje XGBoost...
+
+=== XGBoost ===
+  Wykrywalnosc (TPR): 0.9993
+  Falszywe alarmy (FPR): 0.0012
+  F1: 0.9967
+  Macierz: TP=85089 FP=498 FN=59 TN=418514
+
+>>> Zapisano wyniki: C:\Users\khmel\Desktop\Praca Inżynierska\results\baseline_results.json
+
+=== PODSUMOWANIE ===
+  RandomForest: TPR=0.9976 FPR=0.0012 F1=0.9958 latency=0.00163 ms train=109.4s
+       XGBoost: TPR=0.9993 FPR=0.0012 F1=0.9967 latency=0.00058 ms train=20.2s

@@ -1,0 +1,452 @@
+[lab5] run5b: odtwarzam kontenery (24 hostow + ofiara + sensor)
+ Image lab-attacker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 602B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from attacker.Dockerfile
+#2 transferring dockerfile: 1.00kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/kalilinux/kali-rolling:latest
+#3 ...
+
+#4 [auth] kalilinux/kali-rolling:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/kalilinux/kali-rolling:latest
+#3 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/kalilinux/kali-rolling:latest@sha256:ea20024e16833dab1a5337f5998602f3b81f8a38f3b0995dda272c83a1b0c1b9
+#6 resolve docker.io/kalilinux/kali-rolling:latest@sha256:ea20024e16833dab1a5337f5998602f3b81f8a38f3b0995dda272c83a1b0c1b9 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] RUN echo "deb http://kali.download/kali kali-rolling main contrib non-free non-free-firmware"         > /etc/apt/sources.list
+#7 CACHED
+
+#8 [3/5] RUN apt-get update && apt-get install -y --no-install-recommends         nmap         hydra         sqlmap         curl         wordlists         ca-certificates     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/5] RUN [ -f /usr/share/wordlists/rockyou.txt.gz ] && gunzip -f /usr/share/wordlists/rockyou.txt.gz || true
+#9 CACHED
+
+#10 [5/5] WORKDIR /attacker
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:71714aaeeac9f19d6a45ed4327bfb91fa74129dd32a01c9e97d96e53fb4fc224 done
+#11 exporting config sha256:fab9cf66ba0bb223d05fa879759f26621f4960057f79758ece6e5bd65cad5899 done
+#11 exporting attestation manifest sha256:c9e9cae22ce25ad3f40c25dd58868fad9badc451d462cc7901d2ceed4c37cdd9 0.0s done
+#11 exporting manifest list sha256:ec6273c6e7f6db73117306f419f98bf520eee5f4721d405195d24b81cbfafeb0
+#11 exporting manifest list sha256:ec6273c6e7f6db73117306f419f98bf520eee5f4721d405195d24b81cbfafeb0 0.0s done
+#11 naming to docker.io/library/lab-attacker:latest done
+#11 unpacking to docker.io/library/lab-attacker:latest done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image lab-attacker Built 
+time="2026-10-28T16:12:41+01:00" level=warning msg="Found orphan containers (client, attacker) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container dvwa Recreate 
+ Container dvwa Recreated 
+ Container attacker1 Recreate 
+ Container attacker1 Recreated 
+ Container attacker2 Recreate 
+ Container client7 Creating 
+ Container client10 Creating 
+ Container client6 Recreate 
+ Container client8 Creating 
+ Container client11 Creating 
+ Container client12 Creating 
+ Container client5 Recreate 
+ Container client9 Creating 
+ Container client4 Recreate 
+ Container client3 Recreate 
+ Container slow4 Recreate 
+ Container client2 Recreate 
+ Container slow8 Recreate 
+ Container slow6 Recreate 
+ Container slow5 Recreate 
+ Container slow7 Recreate 
+ Container client1 Recreate 
+ Container attacker4 Recreate 
+ Container slow1 Recreate 
+ Container slow3 Recreate 
+ Container slow2 Recreate 
+ Container attacker3 Recreate 
+ Container client7 Created 
+ Container client8 Created 
+ Container client12 Created 
+ Container client10 Created 
+ Container client9 Created 
+ Container client11 Created 
+ Container slow7 Recreated 
+ Container slow3 Recreated 
+ Container slow5 Recreated 
+ Container slow6 Recreated 
+ Container attacker2 Recreated 
+ Container client2 Recreated 
+ Container client4 Recreated 
+ Container attacker4 Recreated 
+ Container slow4 Recreated 
+ Container slow8 Recreated 
+ Container slow1 Recreated 
+ Container slow2 Recreated 
+ Container client5 Recreated 
+ Container client3 Recreated 
+ Container client1 Recreated 
+ Container attacker3 Recreated 
+ Container client6 Recreated 
+ Container dvwa Starting 
+ Container dvwa Started 
+ Container attacker1 Starting 
+ Container attacker1 Started 
+ Container slow3 Starting 
+ Container slow6 Starting 
+ Container attacker4 Starting 
+ Container client12 Starting 
+ Container client2 Starting 
+ Container slow5 Starting 
+ Container client8 Starting 
+ Container slow4 Starting 
+ Container client9 Starting 
+ Container slow7 Starting 
+ Container slow1 Starting 
+ Container client1 Starting 
+ Container slow2 Starting 
+ Container slow8 Starting 
+ Container client5 Starting 
+ Container client6 Starting 
+ Container client7 Starting 
+ Container attacker3 Starting 
+ Container client4 Starting 
+ Container client3 Starting 
+ Container attacker2 Starting 
+ Container client11 Starting 
+ Container client10 Starting 
+ Container slow3 Started 
+ Container slow6 Started 
+ Container attacker4 Started 
+ Container client12 Started 
+ Container client2 Started 
+ Container slow5 Started 
+ Container client8 Started 
+ Container slow4 Started 
+ Container client9 Started 
+ Container slow7 Started 
+ Container slow1 Started 
+ Container client1 Started 
+ Container slow2 Started 
+ Container slow8 Started 
+ Container client5 Started 
+ Container client6 Started 
+ Container client7 Started 
+ Container attacker3 Started 
+ Container client4 Started 
+ Container client3 Started 
+ Container attacker2 Started 
+ Container client11 Started 
+ Container client10 Started 
+[lab5] Reset bazy (attacker1) + logowanie kazdego hosta (wlasne cookie)
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/dvwa_cookie.txt
+security=low; PHPSESSID=3vneevo7og4l9knenbqkvqh263
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker2.txt
+security=low; PHPSESSID=a5t93csv29skbd011rosqakjt1
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker3.txt
+security=low; PHPSESSID=hmjgf12miabveavn8g3p3e53v1
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_attacker4.txt
+security=low; PHPSESSID=p0p69pd14knb3aij1i38theqm7
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow1.txt
+security=low; PHPSESSID=j6g690np762krp6dabaf3pm0g1
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow2.txt
+security=low; PHPSESSID=v3n2mqfug97kne0b064h83vsn5
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow3.txt
+security=low; PHPSESSID=4muihlufvhlfqaumtdtej2q7j1
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow4.txt
+security=low; PHPSESSID=672ir1oi6vc7t9gc0o08ab5j66
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow5.txt
+security=low; PHPSESSID=vqqp59mhedrgb2qjacc6ond4e4
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow6.txt
+security=low; PHPSESSID=85rag4aacufp3op2g92m70q4h7
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow7.txt
+security=low; PHPSESSID=ekpoffblrmcf5vl4u7j37oev54
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_slow8.txt
+security=low; PHPSESSID=88qm19idl2c9256c00ovjvhg41
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client1.txt
+security=low; PHPSESSID=c6chdklnkjh0gvn98l3f3m2dq3
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client2.txt
+security=low; PHPSESSID=hlvjp1umkb1trsetbo3ugnkka1
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client3.txt
+security=low; PHPSESSID=a656dtnohb4n84im2rs04lani3
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client4.txt
+security=low; PHPSESSID=rdleq2285p7ebjnl59bp00ceg0
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client5.txt
+security=low; PHPSESSID=ir96khfk22ea1forhhdj8o0bm4
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client6.txt
+security=low; PHPSESSID=nd2oa911bbkodrd4suv4s9sh91
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client7.txt
+security=low; PHPSESSID=ack46ue0pghvh96l0ggv3v8v46
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client8.txt
+security=low; PHPSESSID=9pqi1am6446a5kuohuunctl9l7
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client9.txt
+security=low; PHPSESSID=iqglb7p6a9ouh589th4ctl9v85
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client10.txt
+security=low; PHPSESSID=l706rnvek4u75maabjtev9mo33
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client11.txt
+security=low; PHPSESSID=jjbjb6vj77n0gc2ddh8esq30l0
+[init] Cel: dvwa (http://172.18.0.2)
+[init] DVWA gotowe. sqli check: HTTP 200
+[init] Cookie zapisany do: /captures/cookie_client12.txt
+security=low; PHPSESSID=7nmi916fqtilfvl8tbtqf2mv31
+{"victim":"172.18.0.2","attackers":{"attacker1":"172.18.0.3","attacker2":"172.18.0.24","attacker3":"172.18.0.21","attacker4":"172.18.0.6","slow1":"172.18.0.14","slow2":"172.18.0.16","slow3":"172.18.0.4","slow4":"172.18.0.11","slow5":"172.18.0.9","slow6":"172.18.0.5","slow7":"172.18.0.13","slow8":"172.18.0.17"},"slow_attackers":{"slow1":"172.18.0.14","slow2":"172.18.0.16","slow3":"172.18.0.4","slow4":"172.18.0.11","slow5":"172.18.0.9","slow6":"172.18.0.5","slow7":"172.18.0.13","slow8":"172.18.0.17"},"clients":{"client1":"172.18.0.15","client2":"172.18.0.8","client3":"172.18.0.23","client4":"172.18.0.22","client5":"172.18.0.18","client6":"172.18.0.19","client7":"172.18.0.20","client8":"172.18.0.10","client9":"172.18.0.12","client10":"172.18.0.26","client11":"172.18.0.25","client12":"172.18.0.7"}}
+[lab5] Start sensora -> run5b.pcap
+time="2026-10-28T16:12:58+01:00" level=warning msg="Found orphan containers (client, attacker) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container dvwa Running 
+ Container sensor Creating 
+ Container sensor Created 
+ Container sensor Starting 
+ Container sensor Started 
+[lab5] Ruch legalny (profile: poller batch forms users:3 users:3 forms forms single poller single users:3 batch)
+[lab5] Atakujacy mieszani (4) - maskowani (SHORT=1 TIMING=bursty CAMO=1)
+[lab5] Wolni atakujacy (8): tempa 0.5 2 (0.5:180 2:400 5:600)
+[lab5] Czekam na zakonczenie wszystkich atakujacych...
+[driver2] SEED=5003 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=5000 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=5002 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=5001 CYCLES=4 ATTACK_SECS=wg tempa PACES=0 0.1 0.5 2
+[driver2] SEED=5100 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5102 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5104 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5103 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5101 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5107 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5105 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] SEED=5106 CYCLES=2 ATTACK_SECS=wg tempa PACES=0.5 2
+[driver2] 15:13:39 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:13:42 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 15:13:43 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:13:43 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:13:44 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:13:49 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:13:54 START Web Attack - Sql Injection (tempo=2 s, 150s)
+[driver2] 15:13:54 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:13:54 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:13:55 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 15:13:55 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:13:59 START Web Attack - XSS (tempo=0.5 s, 90s)
+[driver2] 15:14:46 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 15:14:55 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 15:15:24 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 15:15:51 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 15:16:05 START Web Attack - Brute Force (tempo=2 s, 150s)
+[driver2] 15:16:20 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 15:16:45 START Web Attack - Sql Injection (tempo=2 s, 150s)
+[driver2] 15:16:57 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 15:17:03 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:17:09 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 15:17:14 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:17:33 START Web Attack - Brute Force (tempo=0.5 s, 90s)
+[driver2] 15:18:19 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 15:19:01 START Web Attack - Sql Injection (tempo=0.5 s, 90s)
+[driver2] 15:19:21 START Web Attack - Sql Injection (tempo=2 s, 150s)
+[driver2] 15:19:38 START Web Attack - Sql Injection (tempo=0.5 s, 90s)
+[driver2] 15:19:48 START Web Attack - Brute Force (tempo=2 s, 150s)
+[driver2] 15:20:21 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:20:39 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:20:40 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:20:48 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:20:50 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 15:20:50 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:20:54 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:20:57 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:21:05 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:21:28 START Web Attack - XSS (tempo=2 s, 150s)
+[driver2] 15:21:46 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 15:22:19 START Web Attack - XSS (tempo=0.5 s, 90s)
+[driver2] 15:22:36 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 15:22:41 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 15:23:28 START Web Attack - Sql Injection (tempo=0.5 s, 90s)
+[driver2] 15:23:33 START Web Attack - XSS (tempo=0 s, 20s)
+[driver2] 15:24:03 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:24:09 START Web Attack - Brute Force (tempo=2 s, 150s)
+[driver2] 15:24:22 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:24:24 START Web Attack - Brute Force (tempo=0.5 s, 90s)
+[driver2] 15:24:26 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 15:25:31 START Web Attack - XSS (tempo=0.5 s, 90s)
+[driver2] 15:25:37 START Web Attack - XSS (tempo=0.5 s, 90s)
+[driver2] 15:26:17 START Web Attack - Sql Injection (tempo=2 s, 150s)
+[driver2] 15:26:55 START Web Attack - Sql Injection (tempo=0.5 s, 90s)
+[driver2] 15:27:23 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] 15:27:27 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:27:31 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:27:34 START Web Attack - Brute Force (tempo=2 s, 150s)
+[driver2] 15:27:43 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:27:45 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:27:51 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:27:51 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:28:03 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:28:10 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:28:21 START Web Attack - XSS (tempo=2 s, 150s)
+[driver2] 15:28:44 START Web Attack - Brute Force (tempo=0.5 s, 90s)
+[driver2] 15:29:16 START Web Attack - XSS (tempo=2 s, 150s)
+[driver2] 15:30:34 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 15:30:39 START Web Attack - XSS (tempo=2 s, 150s)
+[driver2] 15:31:01 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:31:03 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:31:10 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:31:16 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:31:21 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 15:31:36 START Web Attack - Sql Injection (tempo=0 s, 20s)
+[driver2] 15:32:07 START Web Attack - Brute Force (tempo=0.5 s, 90s)
+[driver2] 15:32:08 START Web Attack - Sql Injection (tempo=0.1 s, 40s)
+[driver2] 15:32:13 START Web Attack - XSS (tempo=0.1 s, 40s)
+[driver2] 15:33:09 START Web Attack - Brute Force (tempo=0 s, 20s)
+[driver2] 15:33:09 START Web Attack - Brute Force (tempo=0.1 s, 40s)
+[driver2] Koniec. Okna: /captures/attack_log_attacker1.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker2.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker3.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_attacker4.jsonl
+[driver2] 15:34:37 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:34:44 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:34:52 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:35:11 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:35:13 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:37:57 START Web Attack - XSS (tempo=2 s, 400s)
+[driver2] 15:38:11 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:38:12 START Web Attack - Brute Force (tempo=2 s, 400s)
+[driver2] 15:38:18 START Web Attack - Sql Injection (tempo=2 s, 400s)
+[driver2] 15:38:19 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:38:33 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] 15:38:39 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:41:45 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:41:47 START Web Attack - XSS (tempo=0.5 s, 180s)
+[driver2] 15:41:51 START Web Attack - Brute Force (tempo=0.5 s, 180s)
+[driver2] 15:42:03 START Web Attack - Sql Injection (tempo=0.5 s, 180s)
+[driver2] Koniec. Okna: /captures/attack_log_slow6.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow2.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow3.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow4.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow5.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow7.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow8.jsonl
+[driver2] Koniec. Okna: /captures/attack_log_slow1.jsonl
+[lab5] Stop ruchu legalnego i sensora
+ Container client1 Stopping 
+ Container client12 Stopping 
+ Container client11 Stopping 
+ Container client8 Stopping 
+ Container client4 Stopping 
+ Container client3 Stopping 
+ Container client7 Stopping 
+ Container client9 Stopping 
+ Container client6 Stopping 
+ Container client5 Stopping 
+ Container client2 Stopping 
+ Container client10 Stopping 
+ Container client5 Stopped 
+ Container client12 Stopped 
+ Container client6 Stopped 
+ Container client3 Stopped 
+ Container client8 Stopped 
+ Container client1 Stopped 
+ Container client10 Stopped 
+ Container client4 Stopped 
+ Container client7 Stopped 
+ Container client9 Stopped 
+ Container client11 Stopped 
+ Container client2 Stopped 
+ Container sensor Stopping 
+ Container sensor Stopped 
+[lab5] Kontrola: statusy HTTP per host (ataki musza dostawac 200, nie 302 -> login)
+host       IP                odp.    2xx  ->login  inne
+attacker1  172.18.0.3        1241 100.0%     0.0%  
+attacker2  172.18.0.24       1352 100.0%     0.0%  
+attacker3  172.18.0.21       1290 100.0%     0.0%  
+attacker4  172.18.0.6        1239 100.0%     0.0%  
+client1    172.18.0.15        972 100.0%     0.0%  
+client10   172.18.0.26       2492 100.0%     0.0%  
+client11   172.18.0.25       6144 100.0%     0.0%  
+client12   172.18.0.7        1989 100.0%     0.0%  
+client2    172.18.0.8        2450 100.0%     0.0%  
+client3    172.18.0.23        993 100.0%     0.0%  
+client4    172.18.0.22       6270 100.0%     0.0%  
+client5    172.18.0.18       6083 100.0%     0.0%  
+client6    172.18.0.19       1015 100.0%     0.0%  
+client7    172.18.0.20        987 100.0%     0.0%  
+client8    172.18.0.10       2114 100.0%     0.0%  
+client9    172.18.0.12        968 100.0%     0.0%  
+slow1      172.18.0.14       2437 100.0%     0.0%  
+slow2      172.18.0.16       2632 100.0%     0.0%  
+slow3      172.18.0.4        2483 100.0%     0.0%  
+slow4      172.18.0.11       2355 100.0%     0.0%  
+slow5      172.18.0.9        2449 100.0%     0.0%  
+slow6      172.18.0.5        2507 100.0%     0.0%  
+slow7      172.18.0.13       2548 100.0%     0.0%  
+slow8      172.18.0.17       2525 100.0%     0.0%  
+[check] OK: wszystkie hosty dostaja poprawne odpowiedzi (sesje DVWA wazne)
+[lab5] Scalam logi okien atakow -> attack_log_run5b.jsonl
+[lab5] Konwersja: sort pcap -> CICFlowMeter (poprawiony) -> etykiety po liscie IP
+Posortowano 595,233 pakietow -> src/capture/docker/captures/run5b_sorted.pcap
+total 57541 flows
+[lab5] IP atakujacych: 172.18.0.3,172.18.0.24,172.18.0.21,172.18.0.6,172.18.0.14,172.18.0.16,172.18.0.4,172.18.0.11,172.18.0.9,172.18.0.5,172.18.0.13,172.18.0.17
+Zapisano: src\capture\docker\captures\engelen\run5b_labeled.csv
+Rozklad klas:
+Label
+BENIGN                        32482
+Web Attack - Sql Injection     8428
+Web Attack - Brute Force       8337
+Web Attack - XSS               8281
+UNLABELED                        12
+Name: count, dtype: int64
+[lab5] Gotowe: /c/Users/khmel/Desktop/Praca Inżynierska/src/capture/docker/captures/engelen/run5b_labeled.csv

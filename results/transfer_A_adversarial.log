@@ -1,0 +1,24 @@
+Zestaw cech 'adversarial' (13): ['Bwd Packet Length Min', 'Fwd PSH Flags', 'Fwd URG Flags', 'Min Packet Length', 'RST Flag Count', 'Active Mean', 'Active Std', 'Active Max', 'Active Min', 'Idle Mean', 'Idle Std', 'Idle Max', 'Idle Min']
+Trening: CIC 1,764,558 + lab 0; test lab: 14,716 (BENIGN 198)
+  LogReg       F1_CIC=0.504 recall_lab=1.000 FPR_lab=1.000 (0s)
+  NaiveBayes   F1_CIC=0.459 recall_lab=1.000 FPR_lab=1.000 (1s)
+  kNN (k=5)    F1_CIC=0.642 recall_lab=0.043 FPR_lab=0.091 (57s)
+  MLP          F1_CIC=0.752 recall_lab=0.044 FPR_lab=0.091 (8s)
+  LightGBM     F1_CIC=0.576 recall_lab=0.981 FPR_lab=1.000 (6s)
+  CatBoost     F1_CIC=0.560 recall_lab=0.981 FPR_lab=1.000 (19s)
+  RandomForest F1_CIC=0.561 recall_lab=0.981 FPR_lab=1.000 (36s)
+  XGBoost      F1_CIC=0.559 recall_lab=0.982 FPR_lab=1.000 (7s)
+  IsoForest    F1_CIC=0.509 recall_lab=0.044 FPR_lab=0.091
+
+=== cechy=adversarial, lab w treningu=0%; cech: 13 ===
+                      n_train  F1_CIC  FPR_CIC  recall_lab  FPR_lab  bal_acc_lab  rec_Brute Force  rec_Sql Injection  rec_XSS  czas_s
+model                                                                                                                                
+LogReg                 300000   0.504    0.295       1.000    1.000        0.500            1.000              1.000    1.000   0.466
+NaiveBayes            1764558   0.459    0.469       1.000    1.000        0.500            1.000              1.000    1.000   0.767
+kNN (k=5)              200000   0.642    0.004       0.043    0.091        0.476            0.066              0.044    0.030  57.225
+MLP                    300000   0.752    0.029       0.044    0.091        0.477            0.066              0.046    0.030   8.491
+LightGBM              1764558   0.576    0.272       0.981    1.000        0.490            1.000              0.955    0.998   6.171
+CatBoost              1764558   0.560    0.315       0.981    1.000        0.491            1.000              0.955    0.998  18.595
+RandomForest          1764558   0.561    0.313       0.981    1.000        0.491            1.000              0.955    0.998  35.554
+XGBoost               1764558   0.559    0.316       0.982    1.000        0.491            1.000              0.955    0.999   7.472
+IsoForest (anomalie)   500000   0.509    0.049       0.044    0.091        0.477            0.066              0.046    0.030   3.772

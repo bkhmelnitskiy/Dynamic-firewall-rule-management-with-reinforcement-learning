@@ -1,0 +1,64 @@
+# Podstawowy mini-lab do pozyskiwania danych (run1, run2) - wszystko w Dockerze na jednym hoście.
+# Zastępuje 3 maszyny wirtualne z pierwotnego planu. Uruchamiać w WSL2 (Ubuntu) albo Docker Desktop.
+#
+# Start:
+#   cd src/capture/docker
+#   docker compose up -d --build
+# Konfiguracja DVWA ręcznie (raz): otwórz http://localhost:8080  (admin/password,
+#   "Create/Reset Database", DVWA Security = low, skopiuj cookie PHPSESSID) - albo attacker/init_dvwa.sh.
+# Ataki (pierwsza wersja):
+#   docker compose exec attacker bash /attacker/run_attacks.sh dvwa
+# Zatrzymanie nagrywania: docker compose stop sensor
+# Konwersja: zob. README.md (CICFlowMeter na .pcap z ./captures/)
+#
+# Sensor nagrywa na eth0, a nie na "any": "-i any" zapisuje ramki Linux cooked (SLL2),
+# których CICFlowMeter nie parsuje, i łapie loopback (PHP -> MySQL w DVWA), którego
+# zapora sieciowa i tak nie widzi. Port 8080 hosta służy tylko do konfiguracji DVWA.
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    networks: [labnet]
+    ports:
+      - "8080:80"
+
+  sensor:
+    image: nicolaka/netshoot
+    container_name: sensor
+    network_mode: "service:dvwa"
+    volumes:
+      - ./captures:/captures
+    command: tcpdump -i eth0 -s 0 -w /captures/${PCAP_NAME:-sensor_scratch.pcap}
+    depends_on: [dvwa]
+
+  attacker:
+    build:
+      context: .
+      dockerfile: attacker.Dockerfile
+    image: lab-attacker
+    container_name: attacker
+    networks: [labnet]
+    volumes:
+      - ../attacker:/attacker
+      - ../benign:/benign
+      - ./captures:/captures
+    working_dir: /attacker
+    command: sleep infinity
+    depends_on: [dvwa]
+
+  client:
+    image: lab-attacker
+    container_name: client
+    networks: [labnet]
+    volumes:
+      - ../attacker:/attacker
+      - ../benign:/benign
+      - ./captures:/captures
+    working_dir: /benign
+    command: sleep infinity
+    depends_on: [dvwa, attacker]
+
+networks:
+  labnet:
+    driver: bridge

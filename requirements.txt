@@ -1,0 +1,24 @@
+# Dane i obliczenia
+numpy
+pandas
+pyarrow            # zapis/odczyt parquet
+scikit-learn
+imbalanced-learn   # SMOTE / oversampling dla rzadkich klas ataków
+
+# Klasyczny ML (baseline porownawczy)
+xgboost
+lightgbm
+catboost
+
+# Uczenie ze wzmocnieniem
+gymnasium
+stable-baselines3[extra]
+tensorboard
+
+# Wizualizacja
+matplotlib
+seaborn
+
+# Narzedzia
+tqdm
+pyyaml

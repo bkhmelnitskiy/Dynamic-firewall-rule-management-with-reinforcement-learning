@@ -1,0 +1,16 @@
+# Dokladne wersje, na ktorych policzono wyniki (Python 3.13, Windows 11, CPU).
+# Instalacja: pip install -r requirements-lock.txt
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+gymnasium==1.4.0
+stable-baselines3==2.9.0
+torch==2.14.1
+matplotlib==3.11.2
+seaborn
+tqdm
+pyyaml

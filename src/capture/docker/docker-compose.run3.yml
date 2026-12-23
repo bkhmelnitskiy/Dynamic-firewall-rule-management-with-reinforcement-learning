@@ -1,0 +1,96 @@
+# Lab run3: wiele hostów tej samej roli - test leave-one-host-out.
+#
+# Cel: w run2 były tylko 2 źródła (1 klient + 1 atakujący), więc cechy kontekstu
+# mogłyby być po prostu odciskiem IP ("to źródło = atakujący"). Tutaj każda rola
+# ma kilka wymiennych hostów (6 klientów legalnych, 4 atakujących), każdy z osobnym IP.
+# Pozwala to trenować i testować z pominięciem jednego hosta i sprawdzić, czy model
+# rozpoznaje wzorzec zachowania, a nie tożsamość konkretnego adresu.
+#
+# Start:  docker compose -f docker-compose.run3.yml up -d --build
+# Przebiegiem steruje src/capture/run_lab3.sh (na hoście).
+
+x-worker: &worker
+  image: lab-attacker
+  networks: [labnet]
+  volumes:
+    - ../attacker:/attacker
+    - ../benign:/benign
+    - ./captures:/captures
+  command: sleep infinity
+  depends_on: [dvwa]
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    networks: [labnet]
+    ports:
+      - "8080:80"
+
+  sensor:
+    image: nicolaka/netshoot
+    container_name: sensor
+    network_mode: "service:dvwa"
+    volumes:
+      - ./captures:/captures
+    command: tcpdump -i eth0 -s 0 -w /captures/${PCAP_NAME:-sensor_scratch.pcap}
+    depends_on: [dvwa]
+
+  attacker1:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: attacker.Dockerfile
+    image: lab-attacker
+    container_name: attacker1
+    working_dir: /attacker
+  attacker2:
+    <<: *worker
+    container_name: attacker2
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  attacker3:
+    <<: *worker
+    container_name: attacker3
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+  attacker4:
+    <<: *worker
+    container_name: attacker4
+    working_dir: /attacker
+    depends_on: [dvwa, attacker1]
+
+  client1:
+    <<: *worker
+    container_name: client1
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client2:
+    <<: *worker
+    container_name: client2
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client3:
+    <<: *worker
+    container_name: client3
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client4:
+    <<: *worker
+    container_name: client4
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client5:
+    <<: *worker
+    container_name: client5
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+  client6:
+    <<: *worker
+    container_name: client6
+    working_dir: /benign
+    depends_on: [dvwa, attacker1]
+
+networks:
+  labnet:
+    driver: bridge
