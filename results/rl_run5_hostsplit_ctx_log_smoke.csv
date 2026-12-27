@@ -1,0 +1,2 @@
+feature,algo,seed,best_step,val,recall,FPR,bal_acc,reward_mean,rules_mean,rules_max,rec_0s,rec_0.1s,rec_0.5s,rec_2s,rec_slow_hosts,rec_BruteForce,rec_SqlInjection,rec_XSS,dn_test_bal
+ctx_log,ppo,42,1500,0.38188,1.0,0.9980638915779284,0.5009680542110357,10.62360375507917,3.984026902059689,4,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.38573999999999997

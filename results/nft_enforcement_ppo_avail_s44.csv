@@ -1,0 +1,8 @@
+wariant,recall,FPR,bal_acc
+symulacja (decyzja blokuje biezacy przeplyw),0.9934469200524246,0.0,0.9967234600262123
+"nftables, BLOCK = @rl_once z timeoutem 0 s",0.9929554390563565,0.0,0.9964777195281782
+"nftables, BLOCK = @rl_once z timeoutem 1 s",0.9929554390563565,0.0,0.9964777195281782
+"nftables, BLOCK = @rl_once z timeoutem 2 s",0.9929554390563565,0.0,0.9964777195281782
+"nftables, BLOCK = @rl_once z timeoutem 5 s",0.9929554390563565,0.0,0.9964777195281782
+"nftables, BLOCK = @rl_once z timeoutem 10 s",0.9929554390563565,0.0,0.9964777195281782
+"nftables, BLOCK = @rl_once z timeoutem 30 s",0.9929554390563565,0.0,0.9964777195281782

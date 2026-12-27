@@ -1,0 +1,50 @@
+krok,usunieta,n_cech,AUC_domeny,XGB_recall_lab,XGB_FPR_lab
+0,-,61,1.0,0.0,0.0
+1,PSH Flag Count,60,1.0,0.0,0.0
+2,FIN Flag Count,59,1.0,0.0,0.0
+3,Bwd Packet Length Std,58,1.0,0.0,0.0
+4,ACK Flag Count,57,0.9999750000000001,0.0,0.0
+5,Packet Length Std,56,0.9999906249999999,0.0,0.0
+6,Max Packet Length,55,1.0,0.0,0.0
+7,Bwd Packet Length Max,54,1.0,0.0,0.0
+8,Packet Length Variance,53,1.0,0.0,0.0
+9,Bwd Packet Length Mean,52,1.0,0.0,0.0
+10,Bwd Packets/s,51,1.0,0.0,0.0
+11,Avg Bwd Segment Size,50,1.0,0.0,0.0
+12,Average Packet Size,49,1.0,0.0,0.0
+13,Packet Length Mean,48,1.0,0.0,0.0
+14,Flow Bytes/s,47,0.99999375,0.0,0.0
+15,Total Length of Bwd Packets,46,1.0,0.0,0.0
+16,Flow IAT Mean,45,1.0,0.0,0.0
+17,Init_Win_bytes_forward,44,1.0,0.0,0.0
+18,Flow Packets/s,43,1.0,0.0,0.0
+19,Fwd Packets/s,42,0.9999968750000001,0.0,0.0
+20,Flow IAT Max,41,1.0,0.0,0.0
+21,Flow Duration,40,1.0,0.0,0.0
+22,Fwd IAT Max,39,1.0,0.0,0.0
+23,Fwd IAT Min,38,1.0,0.0,0.0
+24,Fwd IAT Mean,37,1.0,0.0,0.0
+25,Fwd IAT Total,36,1.0,0.0,0.0
+26,Flow IAT Min,35,1.0,0.0,0.0
+27,Flow IAT Std,34,1.0,0.0,0.0
+28,Fwd Header Length,33,1.0,0.0,0.0
+29,Total Fwd Packets,32,1.0,0.0,0.0
+30,Fwd IAT Std,31,1.0,0.0,0.0
+31,Bwd Header Length,30,1.0,0.0,0.0
+32,Bwd IAT Total,29,1.0,0.0,0.0
+33,Bwd IAT Max,28,1.0,0.0,0.0
+34,Bwd IAT Min,27,1.0,0.0,0.0
+35,Bwd IAT Mean,26,1.0,0.0,0.0
+36,Total Length of Fwd Packets,25,1.0,0.0,0.0
+37,Bwd IAT Std,24,1.0,0.0,0.0
+38,Fwd Packet Length Max,23,1.0,0.0,0.0
+39,Total Backward Packets,22,1.0,0.0,0.0
+40,Init_Win_bytes_backward,21,0.99999375,0.08031409285025486,0.025252525252525252
+41,Fwd Packet Length Mean,20,1.0,0.03864168618266979,0.0
+42,Fwd Packet Length Std,19,0.9997564102564102,0.0,0.0
+43,act_data_pkt_fwd,18,0.9515022435897436,0.0,0.0
+44,min_seg_size_forward,17,0.8897790064102564,0.0,0.0
+45,Subflow Bwd Bytes,16,0.8675772435897435,0.7705606832897093,0.09090909090909091
+46,Down/Up Ratio,15,0.7861415865384614,0.9816779170684667,1.0
+47,URG Flag Count,14,0.7514959935897437,0.02583000413280066,0.09090909090909091
+48,Fwd Packet Length Min,13,0.7493685096153846,0.9812646370023419,1.0
