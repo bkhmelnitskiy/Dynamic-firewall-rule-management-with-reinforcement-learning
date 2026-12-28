@@ -9,6 +9,8 @@ XGBoost, LightGBM) po wykrywalności (recall), fałszywych alarmach (FPR), zrów
 
 ## Opis
 
+w Github release znajdują się pliki nagrań z laboratorium
+
 Projekt przeszedł przez kilka etapów, a ich oznaczenia (A–F, Etap 1) powtarzają się w nazwach
 folderów i opisach plików.
 
